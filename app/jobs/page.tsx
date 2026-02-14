@@ -101,7 +101,7 @@ export default function JobsPage() {
               </div>
 
               <Link 
-                href="mailto:jobs@sbhub.ao?subject=Candidatura Full Stack Developer"
+                href="mailto:jobs@startingpoint.ao?subject=Candidatura Full Stack Developer"
                 className="flex items-center justify-center gap-2 w-full py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all hover:gap-4 group-hover:shadow-lg group-hover:shadow-blue-500/30"
               >
                 Candidatar-se <ArrowRight size={20} />
@@ -164,7 +164,7 @@ export default function JobsPage() {
               </div>
 
               <Link 
-                href="mailto:jobs@sbhub.ao?subject=Candidatura Designer Gráfico"
+                href="mailto:jobs@startingpoint.ao?subject=Candidatura Designer Gráfico"
                 className="flex items-center justify-center gap-2 w-full py-4 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-all hover:gap-4 group-hover:shadow-lg group-hover:shadow-slate-500/30"
               >
                 Candidatar-se <ArrowRight size={20} />
@@ -198,7 +198,7 @@ export default function JobsPage() {
 
 function EmailButton() {
   const [copied, setCopied] = React.useState(false);
-  const email = "jobs@sbhub.ao";
+  const email = "jobs@startingpoint.ao";
 
   const handleCopy = () => {
       navigator.clipboard.writeText(email);
