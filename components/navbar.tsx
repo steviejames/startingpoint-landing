@@ -7,7 +7,7 @@ import { Menu, X } from "lucide-react";
 
 const links = [
   { href: "/#servicos", label: "Serviços" },
-  { href: "/#portefolio", label: "Portefólio" },
+  { href: "/portefolio", label: "Portefólio" },
   { href: "/#metodo", label: "Método" },
   { href: "/#ecossistema", label: "Ecossistema" },
   { href: "/jobs", label: "Vagas" },

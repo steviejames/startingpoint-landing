@@ -8,7 +8,9 @@ import { Footer } from "@/components/footer";
 import { Faq } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { Pausa } from "@/components/pausa";
-import { casosResumo, servicoPorSlug, servicos } from "@/lib/servicos";
+import { Passos } from "@/components/passos";
+import { servicoPorSlug, servicos } from "@/lib/servicos";
+import { casoPorId } from "@/lib/casos";
 import { schemaCaminho, schemaFaq, schemaServico } from "@/lib/schema";
 import { SITE, mailtoProposta } from "@/lib/site";
 
@@ -67,7 +69,7 @@ export default async function PaginaServico({ params }: Props) {
           <h1 className="mt-8 max-w-4xl text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl">
             {s.h1[0]} <span className="texto-feixe">{s.h1[1]}</span>
           </h1>
-          <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-bruma md:text-xl">{s.intro}</p>
+          <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-gelo/70 md:text-xl">{s.intro}</p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
@@ -77,7 +79,7 @@ export default async function PaginaServico({ params }: Props) {
               Pedir proposta
             </a>
             <Link
-              href="/#portefolio"
+              href="/portefolio"
               className="rounded-full border border-white/15 px-7 py-4 font-medium text-gelo transition-colors hover:border-white/40 hover:bg-white/5"
             >
               Ver trabalho feito
@@ -96,10 +98,36 @@ export default async function PaginaServico({ params }: Props) {
                   <Check className="size-4" aria-hidden />
                 </span>
                 <h3 className="mt-5 text-xl font-medium tracking-[-0.015em] text-white">{i.nome}</h3>
-                <p className="mt-2 text-pretty leading-relaxed text-bruma">{i.texto}</p>
+                <p className="mt-2 text-pretty leading-relaxed text-gelo/70">{i.texto}</p>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-2">
+          <div>
+            <h2 className="text-4xl font-semibold tracking-[-0.035em] text-white md:text-5xl">Para quem é</h2>
+            <ul className="mt-8 flex flex-col gap-4">
+              {s.paraQuem.map((q) => (
+                <li key={q} className="flex gap-3.5 text-pretty text-lg text-gelo/85">
+                  <span className="mt-2.5 size-2 shrink-0 rounded-full bg-ciano" aria-hidden />
+                  {q}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-4xl font-semibold tracking-[-0.035em] text-white md:text-5xl">Com que tecnologia</h2>
+            <ul className="mt-8 flex flex-wrap gap-2.5">
+              {s.tecnologias.map((t) => (
+                <li key={t} className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 font-mono text-sm text-gelo/85">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -108,20 +136,28 @@ export default async function PaginaServico({ params }: Props) {
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <h2 className="text-4xl font-semibold tracking-[-0.035em] text-white md:text-5xl">Trabalho feito</h2>
             <ul className="mt-10 grid gap-4 md:grid-cols-2">
-              {s.casos.map((c) => {
-                const caso = casosResumo[c];
+              {s.casos.map((id) => {
+                const caso = casoPorId(id);
+                if (!caso) return null;
                 return (
-                  <li key={c}>
+                  <li key={id}>
                     <Link
-                      href="/#portefolio"
+                      href={`/portefolio#${caso.id}`}
                       className="group flex items-center gap-5 rounded-3xl border border-white/10 bg-noite-2 p-6 transition-colors hover:border-ciano/40"
                     >
-                      <span className={`flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ${c === "gescolar" ? "" : "p-2"}`}>
-                        <Image src={caso.logo} alt="" width={600} height={600} unoptimized={caso.logo.endsWith(".svg")} className="h-auto w-full" />
+                      <span className={`flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ${caso.logoForma === "cheio" ? "" : "p-2"}`}>
+                        <Image
+                          src={caso.logo}
+                          alt=""
+                          width={caso.logoDim?.[0] ?? 600}
+                          height={caso.logoDim?.[1] ?? 600}
+                          unoptimized={caso.logo.endsWith(".svg")}
+                          className="h-auto w-full"
+                        />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-xl font-medium text-white">{caso.nome}</span>
-                        <span className="mt-1 block text-pretty text-bruma">{caso.texto}</span>
+                        <span className="mt-1 block text-pretty text-bruma">{caso.resumo}</span>
                       </span>
                       <ArrowUpRight className="size-5 shrink-0 text-bruma transition-colors group-hover:text-ciano" aria-hidden />
                     </Link>
@@ -132,6 +168,15 @@ export default async function PaginaServico({ params }: Props) {
           </div>
         </section>
       )}
+
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <h2 className="text-4xl font-semibold tracking-[-0.035em] text-white md:text-5xl">Como trabalhamos</h2>
+          <div className="mt-10">
+            <Passos />
+          </div>
+        </div>
+      </section>
 
       <section className="py-16 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.8fr_1.4fr]">

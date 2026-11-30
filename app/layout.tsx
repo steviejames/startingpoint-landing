@@ -26,6 +26,9 @@ export const metadata: Metadata = {
     "ERP Angola",
     "sistema de gestão de condomínios",
     "sistema de entregas e estafetas",
+    "criação de lojas online Angola",
+    "sistema de gestão escolar Angola",
+    "software house Angola",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -39,6 +42,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
+  // código de verificação do Google Search Console (variável de ambiente na Vercel)
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export default function RootLayout({

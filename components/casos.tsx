@@ -1,0 +1,181 @@
+"use client";
+import React, { useRef } from "react";
+import Image from "next/image";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import {
+  ArrowUpRight,
+  Calculator,
+  CreditCard,
+  DoorOpen,
+  LayoutDashboard,
+  Mail,
+  MailOpen,
+  MonitorSmartphone,
+  School,
+  ShoppingCart,
+  Smartphone,
+  UserRound,
+  Users,
+} from "lucide-react";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { casos, type Caso, type IconeCaso } from "@/lib/casos";
+import { cn } from "@/lib/utils";
+import { FeixeBorda, Pausa } from "./pausa";
+
+const icones: Record<IconeCaso, React.ElementType> = {
+  site: MonitorSmartphone,
+  painel: LayoutDashboard,
+  app: Smartphone,
+  loja: ShoppingCart,
+  pagamento: CreditCard,
+  paciente: UserRound,
+  simulador: Calculator,
+  email: Mail,
+  escola: School,
+  encarregado: Users,
+  porta: DoorOpen,
+  convite: MailOpen,
+};
+
+function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
+  const alvo = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: alvo, offset: ["start end", "end start"] });
+  const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22 });
+  // o site desliza dentro da moldura até ao fim da captura (a moldura é 16:11)
+  const altura = caso.alturaCaptura ?? 2700;
+  const fim = (1 - 11 / 16 / (altura / 1440)) * 100;
+  const deslize = useTransform(p, [0.48, 0.95], ["0%", `-${fim.toFixed(1)}%`]);
+  const rodaY = useTransform(p, [0.1, 0.45], [invertido ? 14 : -14, 0]);
+  const rodaX = useTransform(p, [0.1, 0.45], [8, 0]);
+
+  return (
+    <div
+      id={caso.id}
+      ref={alvo}
+      style={{ "--acento": caso.acento, "--acento-claro": caso.acentoClaro } as React.CSSProperties}
+      className="relative grid scroll-mt-28 items-center gap-12 lg:grid-cols-2"
+    >
+      <div
+        className={cn(
+          "pointer-events-none absolute top-1/4 size-[420px] rounded-full bg-(--acento) opacity-10 blur-[130px]",
+          invertido ? "right-[-12%]" : "left-[-12%]"
+        )}
+        aria-hidden
+      />
+
+      <BlurFade inView delay={0.1} className={cn("relative", invertido && "lg:order-2")}>
+        <div className="flex items-center gap-4">
+          <span
+            className={cn(
+              "flex h-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-[0_0_40px_-8px_var(--acento)]",
+              caso.logoForma === "largo" ? "w-36 px-3" : "w-16",
+              caso.logoForma === "cheio" ? "p-0" : "p-2"
+            )}
+          >
+            <Image
+              src={caso.logo}
+              alt=""
+              width={caso.logoDim?.[0] ?? 600}
+              height={caso.logoDim?.[1] ?? 600}
+              unoptimized={caso.logo.endsWith(".svg")}
+              className="h-auto w-full"
+            />
+          </span>
+          <div>
+            <h3 className="text-2xl font-medium tracking-[-0.02em] text-white md:text-3xl">{caso.nome}</h3>
+            <p className="text-bruma">{caso.tipo}</p>
+          </div>
+        </div>
+
+        <p className="mt-6 max-w-md text-pretty text-lg text-gelo/85">{caso.resumo}</p>
+
+        <ul className="mt-7 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+          {caso.entregas.map((e, i) => {
+            const Icone = icones[e.icone];
+            return (
+              <motion.li
+                key={e.nome}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 + i * 0.12 }}
+                className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white"
+              >
+                <Icone className="size-5 shrink-0 text-(--acento-claro)" aria-hidden />
+                <span className="text-sm">{e.nome}</span>
+              </motion.li>
+            );
+          })}
+        </ul>
+
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {caso.modulos.map((m, i) => (
+            <motion.li
+              key={m}
+              initial={{ opacity: 0, scale: 0.85 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.55 + i * 0.07 }}
+              className="rounded-full border border-white/10 px-3 py-1 text-sm text-bruma"
+            >
+              {m}
+            </motion.li>
+          ))}
+        </ul>
+
+        <a
+          href={caso.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-medium text-gelo transition-colors hover:border-(--acento-claro) hover:bg-white/5"
+        >
+          Ver {caso.dominio}
+          <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+        </a>
+      </BlurFade>
+
+      <div className={cn("relative [perspective:1400px]", invertido && "lg:order-1")}>
+        <motion.div
+          style={{ rotateY: rodaY, rotateX: rodaX }}
+          className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0d] shadow-[0_40px_120px_-30px_var(--acento)]"
+        >
+          <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
+            <div className="flex gap-1.5" aria-hidden>
+              <span className="size-2.5 rounded-full bg-white/20" />
+              <span className="size-2.5 rounded-full bg-white/20" />
+              <span className="size-2.5 rounded-full bg-white/20" />
+            </div>
+            <span className="mx-auto rounded-full bg-white/5 px-4 py-1 font-mono text-xs text-bruma">{caso.dominio}</span>
+          </div>
+          <div className="relative aspect-[16/11] overflow-hidden">
+            <motion.div style={{ y: deslize }} className="absolute inset-x-0 top-0">
+              <Image
+                src={caso.captura}
+                alt={caso.alt}
+                width={1440}
+                height={altura}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="h-auto w-full"
+              />
+            </motion.div>
+          </div>
+          <FeixeBorda size={160} duration={7} colorFrom={caso.acentoClaro} colorTo={caso.acento} borderWidth={1.5} />
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+/* Lista de casos, alternando o lado. Cada caso só anima enquanto está à vista. */
+export function ListaCasos({ soDestaques = false }: { soDestaques?: boolean }) {
+  const lista = soDestaques ? casos.filter((c) => c.destaque) : casos;
+  return (
+    <div className="flex flex-col gap-28 md:gap-36">
+      {lista.map((c, i) => (
+        <Pausa key={c.id}>
+          <CartaoCaso caso={c} invertido={i % 2 === 1} />
+        </Pausa>
+      ))}
+    </div>
+  );
+}

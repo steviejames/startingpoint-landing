@@ -225,6 +225,21 @@
       linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
     background-size: 56px 56px;
   }
+  /* entradas do topo em CSS puro: não esperam pelo JavaScript.
+     "entra" só desliza (o texto conta como visível desde o primeiro quadro);
+     "entra-suave" também aparece gradualmente. */
+  .entra {
+    animation: entra 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .entra-suave {
+    animation: entra-suave 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes entra {
+    from { transform: translateY(18px); }
+  }
+  @keyframes entra-suave {
+    from { opacity: 0; transform: translateY(12px); }
+  }
   .logo-claro {
     filter: invert(1) hue-rotate(180deg);
   }

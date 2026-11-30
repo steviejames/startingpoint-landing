@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MagicCard } from "@/components/ui/magic-card";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { servicos } from "@/lib/servicos";
 import { DemoCondominio, DemoEntrega, DemoErp } from "./demos";
 
 const sistemas = [
@@ -38,6 +39,21 @@ export function Sistemas() {
           </BlurFade>
         ))}
       </div>
+      <ul className="mt-6 flex flex-wrap gap-2.5">
+        {servicos
+          .filter((sv) => sv.grupo === "sistema" && !sistemas.some((c) => c.slug === sv.slug))
+          .map((sv) => (
+            <li key={sv.slug}>
+              <Link
+                href={`/servicos/${sv.slug}`}
+                className="group flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-gelo/85 transition-colors hover:border-ciano/50 hover:text-white"
+              >
+                {sv.nome}
+                <ArrowUpRight className="size-4 text-bruma transition-colors group-hover:text-ciano" aria-hidden />
+              </Link>
+            </li>
+          ))}
+      </ul>
     </div>
   );
 }

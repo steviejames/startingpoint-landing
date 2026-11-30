@@ -38,7 +38,7 @@ export function Faq({ itens }: { itens: Pergunta[] }) {
               transition={{ duration: 0.28, ease: [0.2, 0.7, 0.2, 1] }}
               className="overflow-hidden"
             >
-              <p className="max-w-2xl pb-6 text-pretty leading-relaxed text-bruma">{it.r}</p>
+              <p className="max-w-2xl pb-6 text-pretty leading-relaxed text-gelo/70">{it.r}</p>
             </motion.div>
           </li>
         );

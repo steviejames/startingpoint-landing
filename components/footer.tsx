@@ -75,8 +75,9 @@ export const Footer = ({ hideCTA = false }: { hideCTA?: boolean }) => {
               <Image src="/logo-symbol.png" alt="" width={117} height={150} className="logo-claro h-6 w-auto" />
               <span>© {new Date().getFullYear()} Starting Point Technology Solutions. Luanda, Angola.</span>
             </div>
-            <div className="flex gap-6">
-              <Link href="/#portefolio" className="hover:text-white">Portefólio</Link>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              <Link href="/sobre" className="hover:text-white">Sobre</Link>
+              <Link href="/portefolio" className="hover:text-white">Portefólio</Link>
               <Link href="/jobs" className="hover:text-white">Vagas</Link>
               <a href={`mailto:${EMAIL}`} className="hover:text-white">{EMAIL}</a>
             </div>

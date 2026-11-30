@@ -13,7 +13,12 @@ export type Servico = {
   h1: [string, string];
   intro: string;
   inclui: { nome: string; texto: string }[];
-  casos: ("kings" | "chinaexpress" | "emana" | "credinova" | "gescolar")[];
+  /** a quem o serviço serve, em frases curtas */
+  paraQuem: string[];
+  /** tecnologias e meios que usamos neste serviço */
+  tecnologias: string[];
+  /** ids de lib/casos.ts */
+  casos: string[];
   faq: Pergunta[];
 };
 
@@ -41,7 +46,9 @@ export const servicos: Servico[] = [
       { nome: "Segurança", texto: "Perfis de acesso, registo de auditoria e entrada com dois passos." },
       { nome: "Manutenção", texto: "Correcções, novas versões e suporte depois do arranque." },
     ],
-    casos: ["kings", "emana", "gescolar"],
+    paraQuem: ["Empresas que gerem o trabalho em folhas de cálculo e já não dão conta", "Negócios com um processo próprio que nenhum programa de prateleira cobre", "Equipas que precisam de ligar sistemas que não falam entre si"],
+    tecnologias: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "Prisma"],
+    casos: ["kings", "gescolar", "convite-digital", "emana"],
     faq: [
       CUSTO("desenvolver um software à medida"),
       {
@@ -76,7 +83,9 @@ export const servicos: Servico[] = [
       { nome: "Pagamentos na aplicação", texto: "Multicaixa Express e pagamento por referência." },
       { nome: "Publicação nas lojas", texto: "Preparamos e submetemos a aplicação na Google Play e na App Store." },
     ],
-    casos: ["kings"],
+    paraQuem: ["Negócios que querem os clientes a comprar, marcar ou pagar pelo telemóvel", "Equipas no terreno: estafetas, professores, porteiros e técnicos", "Empresas que já têm um sistema e querem levá-lo para o telemóvel"],
+    tecnologias: ["React Native", "Expo", "TypeScript", "Android", "iOS", "Notificações push"],
+    casos: ["kings", "convite-digital"],
     faq: [
       {
         p: "Fazem aplicações para Android e para iPhone?",
@@ -111,7 +120,9 @@ export const servicos: Servico[] = [
       { nome: "Ligado ao seu sistema", texto: "O site pode mostrar planos, horários ou produtos do seu portal." },
       { nome: "Domínio e alojamento", texto: "Registamos o domínio e pomos o site no ar." },
     ],
-    casos: ["chinaexpress", "kings", "emana", "credinova"],
+    paraQuem: ["Empresas que ainda não têm site, ou têm um que não abre bem no telemóvel", "Negócios que querem receber pedidos e inscrições pelo site", "Marcas que querem aparecer quando as procuram no Google"],
+    tecnologias: ["Next.js", "React", "Tailwind CSS", "SEO técnico", "Vercel"],
+    casos: ["china-express", "kings", "emana", "credinova"],
     faq: [
       CUSTO("criar um site"),
       {
@@ -146,7 +157,9 @@ export const servicos: Servico[] = [
       { nome: "Facturação certificada", texto: "Ligação a software de facturação certificado pela AGT." },
       { nome: "Reconciliação e relatórios", texto: "O que foi pago, o que falta e a quem." },
     ],
-    casos: ["chinaexpress", "kings"],
+    paraQuem: ["Lojas online que querem receber sem conferir comprovativos", "Escolas, academias e condomínios que cobram todos os meses", "Empresas que querem a factura a sair sozinha quando o cliente paga"],
+    tecnologias: ["Multicaixa Express", "Pagamento por referência", "Unitel Money", "Webhooks", "Facturação certificada pela AGT"],
+    casos: ["china-express", "kings"],
     faq: [
       {
         p: "O que é preciso para receber por Multicaixa Express no meu site?",
@@ -184,6 +197,8 @@ export const servicos: Servico[] = [
       { nome: "Caixas para a equipa", texto: "Criamos, repomos palavras-passe e removemos caixas quando a equipa muda." },
       { nome: "Espaço que cresce", texto: "Começa com o que precisa e aumenta quando for preciso." },
     ],
+    paraQuem: ["Empresas que ainda usam endereços de email gratuitos", "Equipas que precisam de uma caixa por colaborador", "Quem não quer tratar de DNS nem de configurações"],
+    tecnologias: ["Domínio próprio", "IMAP e SMTP", "SPF, DKIM e DMARC", "Webmail"],
     casos: ["credinova"],
     faq: [
       {
@@ -222,6 +237,8 @@ export const servicos: Servico[] = [
       { nome: "Ligação segura", texto: "Certificado HTTPS em todos os sites e sistemas." },
       { nome: "Vigilância", texto: "Sabemos quando algo falha e respondemos." },
     ],
+    paraQuem: ["Empresas com um site ou sistema a precisar de casa", "Quem quer registar ou renovar um domínio", "Negócios que não podem ficar sem o sistema"],
+    tecnologias: ["Domínios .ao", "Servidores Linux", "Docker", "HTTPS", "Cópias de segurança"],
     casos: [],
     faq: [
       {
@@ -243,6 +260,47 @@ export const servicos: Servico[] = [
     ],
   },
   {
+    grupo: "servico",
+    slug: "lojas-online",
+    nome: "Lojas online",
+    titulo: "Criação de lojas online em Angola",
+    descricao:
+      "Criamos lojas online em Angola com catálogo, carrinho, pagamento por Multicaixa Express e referência, gestão de stock e rastreio de encomendas.",
+    h1: ["Criação de lojas online", "em Angola"],
+    intro:
+      "Construímos lojas online completas: o cliente escolhe, paga por Multicaixa Express ou referência e acompanha a encomenda. A sua equipa gere produtos, stock e pedidos num só painel.",
+    inclui: [
+      { nome: "Catálogo e pesquisa", texto: "Produtos por categoria, com variantes, fotografias e preços." },
+      { nome: "Carrinho e checkout", texto: "Compra em poucos passos, pensada para telemóvel." },
+      { nome: "Pagamento online", texto: "Multicaixa Express e pagamento por referência, com confirmação automática." },
+      { nome: "Gestão de stock", texto: "Stock por produto e variante, com aviso quando está a acabar." },
+      { nome: "Rastreio de encomendas", texto: "O cliente acompanha o pedido do pagamento à entrega." },
+      { nome: "Promoções e relatórios", texto: "Campanhas, produtos mais vendidos e vendas por período." },
+    ],
+    paraQuem: ["Comércio que quer vender para todo o país", "Importadores e distribuidores com catálogo grande", "Marcas que hoje vendem só pelas redes sociais"],
+    tecnologias: ["Next.js", "React", "PostgreSQL", "Multicaixa Express", "Pagamento por referência"],
+    casos: ["china-express", "kings"],
+    faq: [
+      {
+        p: "Posso receber por Multicaixa Express na minha loja online?",
+        r: "Sim. A loja aceita Multicaixa Express e pagamento por referência, e o pedido é confirmado automaticamente quando o pagamento entra.",
+      },
+      {
+        p: "Consigo gerir os produtos sozinho?",
+        r: "Sim. No painel de gestão altera produtos, preços, stock e promoções sem depender de nós.",
+      },
+      {
+        p: "A loja online funciona bem no telemóvel?",
+        r: "Sim. É desenhada primeiro para telemóvel e depois adaptada ao computador.",
+      },
+      {
+        p: "Podem ligar a loja a um sistema de entregas?",
+        r: "Sim. A loja pode criar os pedidos de entrega automaticamente no nosso sistema de entregas ou no seu.",
+      },
+      CUSTO("criar uma loja online"),
+    ],
+  },
+  {
     grupo: "sistema",
     slug: "erp-e-software-de-gestao",
     nome: "ERP e software de gestão",
@@ -260,6 +318,8 @@ export const servicos: Servico[] = [
       { nome: "Tesouraria", texto: "Recebimentos, pagamentos e reconciliação." },
       { nome: "Relatórios e permissões", texto: "Indicadores por área e acesso por perfil." },
     ],
+    paraQuem: ["Empresas que cresceram e já não cabem nas folhas de cálculo", "Negócios com stock, compras e vendas em sistemas separados", "Gestores que querem ver os números do dia sem pedir relatórios"],
+    tecnologias: ["Next.js", "PostgreSQL", "Prisma", "API REST", "Permissões por perfil"],
     casos: ["gescolar"],
     faq: [
       {
@@ -299,6 +359,8 @@ export const servicos: Servico[] = [
       { nome: "Portal do condómino", texto: "Cada morador vê a sua conta, os avisos e os documentos." },
       { nome: "Cartões de acesso e parque", texto: "Controlo de cartões, viaturas e lugares." },
     ],
+    paraQuem: ["Administradoras com vários condomínios", "Comissões de moradores", "Condomínios empresariais e parques de escritórios"],
+    tecnologias: ["Next.js", "NestJS", "PostgreSQL", "Portal do condómino", "API e webhooks"],
     casos: [],
     faq: [
       {
@@ -338,6 +400,8 @@ export const servicos: Servico[] = [
       { nome: "Rastreio para o cliente", texto: "Uma ligação para acompanhar a entrega, sem instalar nada." },
       { nome: "Painel de operação", texto: "Atribuição de estafetas, preços e controlo das entregas." },
     ],
+    paraQuem: ["Empresas de entregas e de estafetas", "Lojas online com entrega própria", "Restaurantes e comércio com frota"],
+    tecnologias: ["Next.js", "React Native", "PostgreSQL", "GPS", "QR Code", "API para lojas"],
     casos: [],
     faq: [
       {
@@ -359,6 +423,46 @@ export const servicos: Servico[] = [
       {
         p: "O sistema pode ser adaptado à minha empresa de entregas?",
         r: "Sim. Adaptamos preços, zonas, marca e regras de operação.",
+      },
+    ],
+  },
+  {
+    grupo: "sistema",
+    slug: "sistema-de-gestao-escolar",
+    nome: "Gestão escolar",
+    titulo: "Sistema de gestão escolar para Angola",
+    descricao:
+      "GesColar: sistema de gestão escolar feito para Angola. Portaria com QR, propinas por Multicaixa Express e Unitel Money, turmas, horários e pautas.",
+    h1: ["Sistema de gestão escolar", "feito para Angola"],
+    intro:
+      "A GesColar junta o dia inteiro da escola num só sistema: a entrada na portaria, as aulas, a tesouraria, as pautas e o portal dos encarregados.",
+    inclui: [
+      { nome: "Portaria com QR", texto: "Entradas registadas à porta, com leitura de QR." },
+      { nome: "Turmas e horários", texto: "Turmas, disciplinas e horários de cada ano." },
+      { nome: "Propinas e recibos", texto: "Multicaixa Express, Unitel Money, numerário e transferência, com recibo na hora." },
+      { nome: "Avaliações e pautas", texto: "Notas lançadas pelos professores e pauta feita." },
+      { nome: "Portal do encarregado", texto: "Os encarregados acompanham tudo no portal." },
+      { nome: "Um menu por papel", texto: "Administração, secretaria, tesouraria, professor e portaria vêem só o que lhes cabe." },
+    ],
+    paraQuem: ["Colégios e escolas privadas", "Escolas com várias turmas e muitos pagamentos por mês", "Direcções que querem as contas e as notas no mesmo sítio"],
+    tecnologias: ["Next.js", "PostgreSQL", "Multicaixa Express", "Unitel Money", "QR Code"],
+    casos: ["gescolar"],
+    faq: [
+      {
+        p: "O que é a GesColar?",
+        r: "É o sistema de gestão escolar da Starting Point, feito para as escolas de Angola. Cada escola tem o seu próprio espaço, da portaria à pauta.",
+      },
+      {
+        p: "Os encarregados conseguem pagar as propinas online?",
+        r: "Sim. A GesColar aceita Multicaixa Express e Unitel Money, além de numerário e transferência, e emite o recibo na hora.",
+      },
+      {
+        p: "Quanto custa a GesColar?",
+        r: "Há um plano grátis e planos pagos em kwanzas. Os preços estão em gescolar.startingpoint.ao.",
+      },
+      {
+        p: "Como é que a minha escola começa a usar?",
+        r: "Cria a escola em gescolar.startingpoint.ao e começa a configurar turmas, alunos e propinas.",
       },
     ],
   },
@@ -392,31 +496,3 @@ export const faqGeral: Pergunta[] = [
     r: "Escreva para geral@startingpoint.ao a dizer o que precisa. Depois de uma conversa, enviamos uma proposta por escrito com o âmbito, o prazo e o preço.",
   },
 ];
-
-export const casosResumo = {
-  kings: {
-    nome: "KINGS Jiu-Jítsu",
-    texto: "Website, portal de gestão e app para alunos e professores.",
-    logo: "/portfolio/kings-logo.png",
-  },
-  chinaexpress: {
-    nome: "China Express",
-    texto: "Loja online com pedidos de importação, pagamentos e rastreio.",
-    logo: "/portfolio/chinaexpress-logo.png",
-  },
-  emana: {
-    nome: "Emana Saúde & Bem-Estar",
-    texto: "Website da clínica, portal de gestão e área do paciente.",
-    logo: "/portfolio/emana-logo.png",
-  },
-  credinova: {
-    nome: "CrediNova",
-    texto: "Website com simulador de crédito e email profissional.",
-    logo: "/portfolio/credinova-logo.svg",
-  },
-  gescolar: {
-    nome: "GesColar",
-    texto: "Gestão escolar feita para Angola, da portaria à pauta.",
-    logo: "/portfolio/gescolar-logo.png",
-  },
-} as const;

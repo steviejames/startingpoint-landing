@@ -13,7 +13,7 @@ const passos = [
 function Passo({ i, progresso, titulo, texto }: { i: number; progresso: MotionValue<number>; titulo: string; texto: string }) {
   const inicio = i / passos.length;
   const luz = useTransform(progresso, [inicio - 0.05, inicio + 0.08], [0, 1]);
-  const opacidade = useTransform(luz, [0, 1], [0.35, 1]);
+  const opacidade = useTransform(luz, [0, 1], [0.8, 1]);
   const escala = useTransform(luz, [0, 1], [0.85, 1]);
   const brilho = useTransform(luz, (v) => `0 0 ${36 * v}px ${4 * v}px rgb(47 91 255 / ${0.85 * v})`);
   const fundo = useTransform(luz, [0, 1], ["#0a1026", "#2f5bff"]);

@@ -94,15 +94,16 @@ export function Globe({
     window.addEventListener("resize", onResize)
     onResize()
 
+    const escala = config.devicePixelRatio ?? 2
     const globe = createGlobe(canvasRef.current!, {
       ...config,
-      width: widthRef.current * 2,
-      height: widthRef.current * 2,
+      width: widthRef.current * escala,
+      height: widthRef.current * escala,
       onRender: (state) => {
         if (!pointerInteracting.current) phiRef.current += 0.0012
         state.phi = phiRef.current + rs.get()
-        state.width = widthRef.current * 2
-        state.height = widthRef.current * 2
+        state.width = widthRef.current * escala
+        state.height = widthRef.current * escala
       },
     })
 
