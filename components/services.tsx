@@ -3,7 +3,11 @@ import { MagicCard } from "@/components/ui/magic-card";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { cn } from "@/lib/utils";
 import { DemoEmail, DemoInfra, DemoPagamento, DemoTerminal } from "./demos";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { servicos as paginas } from "@/lib/servicos";
 import { Sanjila } from "./sanjila";
+import { Sistemas } from "./sistemas";
 
 type Servico = {
   nome: string;
@@ -50,6 +54,24 @@ export const Services = () => {
             </BlurFade>
           ))}
         </div>
+
+        <BlurFade inView className="mt-8">
+          <ul className="flex flex-wrap gap-2.5">
+            {paginas.filter((pg) => pg.grupo === "servico").map((pg) => (
+              <li key={pg.slug}>
+                <Link
+                  href={`/servicos/${pg.slug}`}
+                  className="group flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-gelo/85 transition-colors hover:border-ciano/50 hover:text-white"
+                >
+                  {pg.nome}
+                  <ArrowUpRight className="size-4 text-bruma transition-colors group-hover:text-ciano" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </BlurFade>
+
+        <Sistemas />
 
         <Sanjila />
       </div>

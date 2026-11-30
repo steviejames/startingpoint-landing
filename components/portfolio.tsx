@@ -10,7 +10,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
-import { BorderBeam } from "@/components/ui/border-beam";
+import { FeixeBorda } from "./pausa";
 import { cn } from "@/lib/utils";
 
 type Caso = {
@@ -171,7 +171,7 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
               />
             </motion.div>
           </div>
-          <BorderBeam size={160} duration={7} colorFrom={caso.acentoClaro} colorTo={caso.acento} borderWidth={1.5} />
+          <FeixeBorda size={160} duration={7} colorFrom={caso.acentoClaro} colorTo={caso.acento} borderWidth={1.5} />
         </motion.div>
       </div>
     </div>

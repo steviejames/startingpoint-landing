@@ -8,20 +8,29 @@ import { Metodo } from "@/components/metodo";
 import { Ecosystem } from "@/components/ecosystem";
 import { Footer } from "@/components/footer";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { Pausa } from "@/components/pausa";
+import { Perguntas } from "@/components/perguntas";
+import { JsonLd } from "@/components/json-ld";
+import { faqGeral } from "@/lib/servicos";
+import { schemaEmpresa, schemaFaq, schemaSite } from "@/lib/schema";
 
 export default function Home() {
   return (
     <main className="overflow-x-clip bg-noite">
+      <JsonLd dados={schemaEmpresa()} />
+      <JsonLd dados={schemaSite()} />
+      <JsonLd dados={schemaFaq(faqGeral)} />
       <ScrollProgress className="h-0.5 bg-gradient-to-r from-eletrico via-ciano to-eletrico" />
       <Navbar />
-      <Hero />
-      <Faixa />
-      <Fluxo />
-      <Services />
-      <Portfolio />
-      <Metodo />
-      <Ecosystem />
-      <Footer />
+      <Pausa><Hero /></Pausa>
+      <Pausa><Faixa /></Pausa>
+      <Pausa><Fluxo /></Pausa>
+      <Pausa><Services /></Pausa>
+      <Pausa><Portfolio /></Pausa>
+      <Pausa><Metodo /></Pausa>
+      <Pausa><Ecosystem /></Pausa>
+      <Perguntas />
+      <Pausa><Footer /></Pausa>
     </main>
   );
 }

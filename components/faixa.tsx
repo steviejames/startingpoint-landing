@@ -1,4 +1,7 @@
 import {
+  Bike,
+  Boxes,
+  Building2,
   CreditCard,
   Globe2,
   Hash,
@@ -21,6 +24,8 @@ const cima = [
   { icone: Receipt, nome: "Facturação AGT" },
   { icone: LayoutDashboard, nome: "Painéis de gestão" },
   { icone: Server, nome: "Servidores" },
+  { icone: Boxes, nome: "ERP" },
+  { icone: Bike, nome: "Entregas e estafetas" },
 ];
 const baixo = [
   { icone: MonitorSmartphone, nome: "Sistemas web" },
@@ -29,6 +34,7 @@ const baixo = [
   { icone: Wallet, nome: "Unitel Money" },
   { icone: Plug, nome: "APIs e integrações" },
   { icone: ShieldCheck, nome: "Cópias de segurança" },
+  { icone: Building2, nome: "Gestão de condomínios" },
 ];
 
 function Chip({ icone: Icone, nome }: { icone: React.ElementType; nome: string }) {
@@ -44,10 +50,10 @@ export function Faixa() {
   return (
     <section aria-label="O que fazemos, em resumo" className="relative py-10">
       <div className="[mask-image:linear-gradient(90deg,transparent,#000_15%,#000_85%,transparent)]">
-        <Marquee pauseOnHover className="[--duration:38s] [--gap:0rem]">
+        <Marquee pauseOnHover className="[--duration:48s] [--gap:0rem]">
           {cima.map((c) => <Chip key={c.nome} {...c} />)}
         </Marquee>
-        <Marquee reverse pauseOnHover className="[--duration:44s] [--gap:0rem]">
+        <Marquee reverse pauseOnHover className="[--duration:52s] [--gap:0rem]">
           {baixo.map((c) => <Chip key={c.nome} {...c} />)}
         </Marquee>
       </div>

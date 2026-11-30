@@ -65,7 +65,7 @@ export const Hero = () => {
           {...entrada(0.25)}
           className="mt-8 text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.045em] text-white sm:text-7xl lg:text-[6.5rem]"
         >
-          Tecnologia que
+          Tecnologia que{" "}
           <WordRotate
             words={["vende.", "factura.", "escala.", "não pára."]}
             duration={2200}
@@ -74,7 +74,7 @@ export const Hero = () => {
         </motion.h1>
 
         <motion.p {...entrada(0.45)} className="mt-4 max-w-xl text-pretty text-lg text-bruma md:text-xl">
-          Software, pagamentos e infraestrutura para empresas em Angola.
+          Desenvolvimento de software, apps, pagamentos e infraestrutura para empresas em Angola.
         </motion.p>
 
         <motion.div {...entrada(0.6)} className="mt-10 flex flex-wrap items-center justify-center gap-4">

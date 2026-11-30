@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
-import { BorderBeam } from "@/components/ui/border-beam";
+import { FeixeBorda } from "./pausa";
 import { DemoAgente } from "./demos";
 
 /* Atendimento e agentes de IA são da Sanjila, não da Starting Point:
@@ -44,10 +44,10 @@ export function Sanjila() {
             <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </span>
         </div>
-        <div className="relative h-56 rounded-2xl border border-white/10 bg-black/30 p-5 [--color-eletrico:#8b5cf6]">
+        <div className="relative h-64 rounded-2xl border border-white/10 bg-black/30 p-5 [--color-eletrico:#8b5cf6]">
           <DemoAgente />
         </div>
-        <BorderBeam size={140} duration={8} colorFrom="#c4b5fd" colorTo="#8b5cf6" borderWidth={1.5} />
+        <FeixeBorda size={140} duration={8} colorFrom="#c4b5fd" colorTo="#8b5cf6" borderWidth={1.5} />
       </a>
     </BlurFade>
   );

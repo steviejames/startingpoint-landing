@@ -1,15 +1,44 @@
 import type { Metadata } from "next";
 import { Lexend, JetBrains_Mono } from "next/font/google";
 import { Movimento } from "@/components/movimento";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const metadata: Metadata = {
-  title: "Starting Point — estúdio de tecnologia em Luanda",
-  description:
-    "Software à medida, pagamentos e facturação, email profissional e infraestrutura para empresas em Angola.",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: "Desenvolvimento de software e apps em Angola | Starting Point",
+    template: "%s | Starting Point",
+  },
+  description: SITE.descricao,
+  applicationName: SITE.nome,
+  keywords: [
+    "desenvolvimento de software Angola",
+    "empresa de software Luanda",
+    "criação de aplicações móveis Angola",
+    "criação de sites Angola",
+    "integração Multicaixa Express",
+    "email profissional Angola",
+    "alojamento e domínios .ao",
+    "ERP Angola",
+    "sistema de gestão de condomínios",
+    "sistema de entregas e estafetas",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_AO",
+    url: "/",
+    siteName: SITE.nome,
+    title: "Desenvolvimento de software e apps em Angola | Starting Point",
+    description: SITE.descricao,
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false },
 };
 
 export default function RootLayout({
@@ -18,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt" className={`dark ${lexend.variable} ${jetbrains.variable}`}>
+    <html lang="pt-AO" className={`dark ${lexend.variable} ${jetbrains.variable}`}>
       <body className="min-h-screen overflow-x-hidden font-sans antialiased selection:bg-eletrico/40">
         <Movimento>{children}</Movimento>
       </body>

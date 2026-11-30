@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import createGlobe, { type COBEOptions } from "cobe"
 import { useMotionValue, useSpring } from "motion/react"
 
@@ -48,6 +48,18 @@ export function Globe({
   const widthRef = useRef(0)
   const pointerInteracting = useRef<number | null>(null)
   const pointerInteractionMovement = useRef(0)
+  // o cobe desenha em todos os quadros e não tem pausa: fora do ecrã
+  // destrói-se o globo e volta a criar-se ao regressar (a rotação continua)
+  const [visivel, setVisivel] = useState(false)
+
+  useEffect(() => {
+    if (!canvasRef.current) return
+    const observador = new IntersectionObserver(([e]) =>
+      setVisivel(e.isIntersecting)
+    )
+    observador.observe(canvasRef.current)
+    return () => observador.disconnect()
+  }, [])
 
   const r = useMotionValue(0)
   const rs = useSpring(r, {
@@ -72,6 +84,7 @@ export function Globe({
   }
 
   useEffect(() => {
+    if (!visivel) return
     const onResize = () => {
       if (canvasRef.current) {
         widthRef.current = canvasRef.current.offsetWidth
@@ -98,7 +111,7 @@ export function Globe({
       globe.destroy()
       window.removeEventListener("resize", onResize)
     }
-  }, [rs, config])
+  }, [rs, config, visivel])
 
   return (
     <div

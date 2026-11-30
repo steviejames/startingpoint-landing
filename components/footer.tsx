@@ -6,6 +6,7 @@ import { Check, Copy } from "lucide-react";
 import { Meteors } from "@/components/ui/meteors";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { servicos } from "@/lib/servicos";
 
 const EMAIL = "geral@startingpoint.ao";
 
@@ -61,15 +62,24 @@ export const Footer = ({ hideCTA = false }: { hideCTA?: boolean }) => {
       )}
 
       <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-sm text-bruma md:flex-row md:items-center md:justify-between md:px-8">
-          <div className="flex items-center gap-2.5">
-            <Image src="/logo-symbol.png" alt="" width={117} height={150} className="logo-claro h-6 w-auto" />
-            <span>© {new Date().getFullYear()} Starting Point Technology Solutions. Luanda, Angola.</span>
-          </div>
-          <div className="flex gap-6">
-            <Link href="/#servicos" className="hover:text-white">Serviços</Link>
-            <Link href="/jobs" className="hover:text-white">Vagas</Link>
-            <a href={`mailto:${EMAIL}`} className="hover:text-white">{EMAIL}</a>
+        <div className="mx-auto max-w-6xl px-5 py-12 text-sm text-bruma md:px-8">
+          <nav aria-label="Serviços" className="flex flex-wrap gap-x-7 gap-y-3">
+            {servicos.map((sv) => (
+              <Link key={sv.slug} href={`/servicos/${sv.slug}`} className="hover:text-white">
+                {sv.titulo}
+              </Link>
+            ))}
+          </nav>
+          <div className="mt-10 flex flex-col gap-6 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-center gap-2.5">
+              <Image src="/logo-symbol.png" alt="" width={117} height={150} className="logo-claro h-6 w-auto" />
+              <span>© {new Date().getFullYear()} Starting Point Technology Solutions. Luanda, Angola.</span>
+            </div>
+            <div className="flex gap-6">
+              <Link href="/#portefolio" className="hover:text-white">Portefólio</Link>
+              <Link href="/jobs" className="hover:text-white">Vagas</Link>
+              <a href={`mailto:${EMAIL}`} className="hover:text-white">{EMAIL}</a>
+            </div>
           </div>
         </div>
       </footer>

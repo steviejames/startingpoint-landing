@@ -20,10 +20,15 @@
 
   --animate-onda: onda 1.8s ease-in-out infinite;
   --animate-flutuar: flutuar 7s ease-in-out infinite;
+  --animate-percurso: percurso 5s ease-in-out infinite;
 
   @keyframes onda {
     0%, 100% { transform: scaleY(0.35); opacity: 0.45; }
     50% { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes percurso {
+    0%, 8% { offset-distance: 0%; }
+    82%, 100% { offset-distance: 100%; }
   }
   @keyframes flutuar {
     0%, 100% { transform: translateY(0); }
@@ -223,6 +228,13 @@
   .logo-claro {
     filter: invert(1) hue-rotate(180deg);
   }
+}
+
+/* secções fora do ecrã: animações em pausa (ver components/pausa.tsx) */
+[data-parado] *,
+[data-parado] *::before,
+[data-parado] *::after {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

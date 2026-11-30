@@ -103,6 +103,7 @@ export const Particles: React.FC<ParticlesProps> = ({
   const initCanvasRef = useRef<() => void>(() => {})
   const onMouseMoveRef = useRef<() => void>(() => {})
   const animateRef = useRef<() => void>(() => {})
+  const visivel = useRef(true)
 
   useEffect(() => {
     if (canvasRef.current) {
@@ -122,7 +123,20 @@ export const Particles: React.FC<ParticlesProps> = ({
 
     window.addEventListener("resize", handleResize)
 
+    // fora do ecrã o ciclo de desenho pára; ao voltar, retoma
+    const observador = new IntersectionObserver(([e]) => {
+      const antes = visivel.current
+      visivel.current = e.isIntersecting
+      if (e.isIntersecting && !antes && rafID.current == null) {
+        animateRef.current()
+      }
+    })
+    if (canvasContainerRef.current) {
+      observador.observe(canvasContainerRef.current)
+    }
+
     return () => {
+      observador.disconnect()
       if (rafID.current != null) {
         window.cancelAnimationFrame(rafID.current)
       }
@@ -302,7 +316,9 @@ export const Particles: React.FC<ParticlesProps> = ({
         drawCircle(newCircle)
       }
     })
-    rafID.current = window.requestAnimationFrame(animateRef.current)
+    rafID.current = visivel.current
+      ? window.requestAnimationFrame(animateRef.current)
+      : null
   }
 
   // Layout effects run before the passive effects above that call these.

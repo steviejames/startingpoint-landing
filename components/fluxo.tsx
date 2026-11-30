@@ -3,7 +3,7 @@ import React, { forwardRef, useRef } from "react";
 import Image from "next/image";
 import { BarChart3, CreditCard, Globe2, LayoutDashboard, Mail, Receipt, Server, Smartphone } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
-import { BorderBeam } from "@/components/ui/border-beam";
+import { FeixeBorda, useEmVista } from "./pausa";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +23,7 @@ const No = forwardRef<HTMLDivElement, { icone: React.ElementType; nome: string; 
 No.displayName = "No";
 
 export function Fluxo() {
+  const emVista = useEmVista();
   const caixa = useRef<HTMLDivElement>(null);
   const centro = useRef<HTMLDivElement>(null);
   const e1 = useRef<HTMLDivElement>(null);
@@ -72,7 +73,7 @@ export function Fluxo() {
             className="relative z-10 flex size-28 items-center justify-center rounded-[2rem] border border-white/15 bg-noite-2 shadow-[0_0_90px_-10px_rgb(47_91_255/0.9)] md:size-36"
           >
             <Image src="/logo-symbol.png" alt="Starting Point" width={117} height={150} className="logo-claro h-14 w-auto md:h-20" />
-            <BorderBeam size={90} duration={5} colorFrom="#5ee7ff" colorTo="#2f5bff" borderWidth={2} />
+            <FeixeBorda size={90} duration={5} colorFrom="#5ee7ff" colorTo="#2f5bff" borderWidth={2} />
           </div>
 
           <div className="flex h-full flex-col items-end justify-between py-2">
@@ -82,14 +83,18 @@ export function Fluxo() {
             <No ref={s4} icone={Server} nome="Servidor" invertido />
           </div>
 
-          <AnimatedBeam {...entra} fromRef={e1} curvature={-70} delay={0} />
-          <AnimatedBeam {...entra} fromRef={e2} curvature={-22} delay={0.45} />
-          <AnimatedBeam {...entra} fromRef={e3} curvature={22} delay={0.9} />
-          <AnimatedBeam {...entra} fromRef={e4} curvature={70} delay={1.35} />
-          <AnimatedBeam {...sai} fromRef={s1} curvature={-70} delay={1.4} />
-          <AnimatedBeam {...sai} fromRef={s2} curvature={-22} delay={1.85} />
-          <AnimatedBeam {...sai} fromRef={s3} curvature={22} delay={2.3} />
-          <AnimatedBeam {...sai} fromRef={s4} curvature={70} delay={2.75} />
+          {emVista && (
+            <>
+              <AnimatedBeam {...entra} fromRef={e1} curvature={-70} delay={0} />
+              <AnimatedBeam {...entra} fromRef={e2} curvature={-22} delay={0.45} />
+              <AnimatedBeam {...entra} fromRef={e3} curvature={22} delay={0.9} />
+              <AnimatedBeam {...entra} fromRef={e4} curvature={70} delay={1.35} />
+              <AnimatedBeam {...sai} fromRef={s1} curvature={-70} delay={1.4} />
+              <AnimatedBeam {...sai} fromRef={s2} curvature={-22} delay={1.85} />
+              <AnimatedBeam {...sai} fromRef={s3} curvature={22} delay={2.3} />
+              <AnimatedBeam {...sai} fromRef={s4} curvature={70} delay={2.75} />
+            </>
+          )}
         </div>
       </div>
     </section>
