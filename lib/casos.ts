@@ -18,7 +18,8 @@ export type IconeCaso =
   | "tempo-real"
   | "radar"
   | "alerta"
-  | "dossie";
+  | "dossie"
+  | "rastreio";
 
 export type Caso = {
   id: string;
@@ -27,10 +28,11 @@ export type Caso = {
   resumo: string;
   entregas: { icone: IconeCaso; nome: string }[];
   modulos: string[];
-  /** endereço público; sem ele o caso não tem botão de visita */
+  /** endereço público; sem ele o caso não tem botão de visita.
+      O endereço nunca é mostrado: muitos são subdomínios e ficam estranhos à vista. */
   href?: string;
-  /** texto da barra da moldura: o domínio, ou o nome quando não há site público */
-  dominio: string;
+  /** texto do botão de visita ("Visitar o site" por omissão) */
+  accao?: string;
   /** logótipo; sem ele mostra-se o primeiro ícone das entregas */
   logo?: string;
   /** "largo": logótipo horizontal; "cheio": imagem quadrada que ocupa o quadro todo */
@@ -67,7 +69,6 @@ export const casos: Caso[] = [
     ],
     modulos: ["Presenças por QR Code", "Mensalidades por Multicaixa", "Inscrição digital", "Graduações", "Loja", "Avisos por SMS e push"],
     href: "https://www.kings.ao",
-    dominio: "kings.ao",
     logo: "/portfolio/kings-logo.png",
     logoDim: [719, 630],
     captura: "/portfolio/kings-site.jpg",
@@ -88,7 +89,6 @@ export const casos: Caso[] = [
     ],
     modulos: ["Pedidos de importação com cotação", "Multicaixa Express e referência", "Rastreio de encomendas", "Gestão de stock", "Promoções", "Relatórios de vendas"],
     href: "https://www.chinaexpress.ao",
-    dominio: "chinaexpress.ao",
     logo: "/portfolio/chinaexpress-logo.png",
     logoForma: "largo",
     logoDim: [501, 225],
@@ -111,7 +111,6 @@ export const casos: Caso[] = [
     ],
     modulos: ["Propinas por Multicaixa Express e Unitel Money", "Recibo na hora", "Turmas e horários", "Pautas", "Um menu por papel"],
     href: "https://gescolar.startingpoint.ao",
-    dominio: "gescolar.startingpoint.ao",
     logo: "/portfolio/gescolar-logo.png",
     logoForma: "cheio",
     logoDim: [400, 400],
@@ -134,7 +133,6 @@ export const casos: Caso[] = [
     ],
     modulos: ["Modelos por tipo de festa", "Confirmação pelo telemóvel", "Passe com QR", "Leitura à porta sem rede", "Mural de recados"],
     href: "https://www.convitedigital.ao",
-    dominio: "convitedigital.ao",
     logo: "/portfolio/convite-logo.png",
     logoForma: "cheio",
     logoDim: [1000, 1000],
@@ -142,6 +140,27 @@ export const casos: Caso[] = [
     alt: "Página inicial do Convite Digital",
     acento: "#7c3aed",
     acentoClaro: "#c4b5fd",
+  },
+  {
+    id: "delivery-express",
+    nosso: true,
+    nome: "Delivery Express",
+    tipo: "Produto nosso de entregas em Luanda",
+    resumo: "Liga os negócios a uma frota verificada de estafetas, com preço por zona, rastreio e prova de entrega.",
+    entregas: [
+      { icone: "painel", nome: "Portal do comerciante" },
+      { icone: "app", nome: "App do estafeta" },
+      { icone: "rastreio", nome: "Rastreio para o cliente" },
+    ],
+    modulos: ["Preço fixo por zona", "Carteira pré-paga", "Recolha validada por QR", "Prova de entrega com foto e assinatura", "Frota verificada", "API para lojas e ERP"],
+    href: "https://deliveries.chinaexpress.ao",
+    logo: "/portfolio/delivery-logo.svg",
+    logoForma: "largo",
+    logoDim: [260, 120],
+    captura: "/portfolio/delivery-site.jpg",
+    alt: "Página inicial do Delivery Express",
+    acento: "#0a6cff",
+    acentoClaro: "#8ab8ff",
   },
   {
     id: "burrinho",
@@ -156,7 +175,7 @@ export const casos: Caso[] = [
     ],
     modulos: ["Salas privadas por link", "Jogo rápido", "Treino contra bots", "Entrada com Google", "Categorias ao acaso", "Sons e música"],
     href: "https://burrinho.startingpoint.ao",
-    dominio: "burrinho.startingpoint.ao",
+    accao: "Abrir o jogo",
     logo: "/portfolio/burrinho-logo.png",
     logoForma: "cheio",
     logoDim: [1024, 1024],
@@ -178,7 +197,6 @@ export const casos: Caso[] = [
       { icone: "dossie", nome: "Casos e dossiês" },
     ],
     modulos: ["Recolha contínua", "Triagem sem IA", "Análise por agente de IA", "Risco, relevância e urgência", "Estimativas, nunca veredictos"],
-    dominio: "Sentinela",
     ilustracao: "sentinela",
     acento: "#4f9d5d",
     acentoClaro: "#8fd19b",
@@ -195,7 +213,6 @@ export const casos: Caso[] = [
     ],
     modulos: ["Pacientes", "Médicos e horários", "Serviços e especialidades", "Cartão de saúde", "Convites para a equipa", "Entrada com dois passos"],
     href: "https://www.maissaude.ao",
-    dominio: "maissaude.ao",
     logo: "/portfolio/emana-logo.png",
     captura: "/portfolio/emana-site.jpg",
     alt: "Página inicial do site da clínica Emana",
@@ -212,9 +229,8 @@ export const casos: Caso[] = [
       { icone: "simulador", nome: "Simulador de crédito" },
       { icone: "email", nome: "Email profissional" },
     ],
-    modulos: ["Pedido de crédito em 1 minuto", "Produtos de crédito", "Contacto por WhatsApp", "Caixas @credinova.ao"],
+    modulos: ["Pedido de crédito em 1 minuto", "Produtos de crédito", "Contacto por WhatsApp", "Email com o domínio da empresa"],
     href: "https://www.credinova.ao",
-    dominio: "credinova.ao",
     logo: "/portfolio/credinova-logo.svg",
     logoForma: "largo",
     logoDim: [2932, 788],

@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   Mail,
   MailOpen,
+  MapPin,
   MonitorSmartphone,
   Newspaper,
   Radar,
@@ -47,6 +48,7 @@ const icones: Record<IconeCaso, React.ElementType> = {
   radar: Radar,
   alerta: BellRing,
   dossie: FolderSearch,
+  rastreio: MapPin,
 };
 
 /* Sentinela não tem página pública e o painel real mostra dados de clientes.
@@ -209,7 +211,7 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
             rel="noopener noreferrer"
             className="group mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-medium text-gelo transition-colors hover:border-(--acento-claro) hover:bg-white/5"
           >
-            Ver {caso.dominio}
+            {caso.accao ?? "Visitar o site"}
             <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </a>
         )}
@@ -226,7 +228,7 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
               <span className="size-2.5 rounded-full bg-white/20" />
               <span className="size-2.5 rounded-full bg-white/20" />
             </div>
-            <span className="mx-auto rounded-full bg-white/5 px-4 py-1 font-mono text-xs text-bruma">{caso.dominio}</span>
+            <span className="mx-auto rounded-full bg-white/5 px-4 py-1 text-xs text-bruma">{caso.nome}</span>
           </div>
           <div className="relative aspect-[16/11] overflow-hidden">
             {caso.captura ? (

@@ -402,7 +402,7 @@ export const servicos: Servico[] = [
     ],
     paraQuem: ["Empresas de entregas e de estafetas", "Lojas online com entrega própria", "Restaurantes e comércio com frota"],
     tecnologias: ["Next.js", "React Native", "PostgreSQL", "GPS", "QR Code", "API para lojas"],
-    casos: [],
+    casos: ["delivery-express"],
     faq: [
       {
         p: "Como funciona o sistema de entregas?",
