@@ -11,7 +11,7 @@ import { SITE } from "@/lib/site";
 
 const TITULO = "Portefólio: sites, apps e sistemas feitos em Angola";
 const DESCRICAO =
-  "Projectos da Starting Point: KINGS Jiu-Jítsu, Chinaexpress, GesColar, Convite Digital, Emana e CrediNova. Sites, lojas online, apps e sistemas de gestão.";
+  "Projectos da Starting Point: KINGS Jiu-Jítsu, Chinaexpress, GesColar, Convite Digital, Burrinho, Sentinela e mais. Sites, lojas, apps, jogos e sistemas.";
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -45,7 +45,7 @@ const schema = {
         "@type": "CreativeWork",
         name: c.nome,
         description: c.resumo,
-        url: c.href,
+        ...(c.href ? { url: c.href } : {}),
         creator: { "@id": `${SITE.url}/#empresa` },
       },
     })),
@@ -71,7 +71,7 @@ export default function PaginaPortefolio() {
             Feito <span className="texto-feixe">por nós.</span>
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-lg text-bruma md:text-xl">
-            {casos.length} projectos em produção: sites, lojas online, aplicações e sistemas de gestão.
+            {casos.length} projectos em produção: sites, lojas online, aplicações, jogos e sistemas de gestão.
           </p>
           <ul className="mt-8 flex flex-wrap gap-2.5">
             {casos.map((c) => (

@@ -138,7 +138,7 @@ export default async function PaginaServico({ params }: Props) {
             <ul className="mt-10 grid gap-4 md:grid-cols-2">
               {s.casos.map((id) => {
                 const caso = casoPorId(id);
-                if (!caso) return null;
+                if (!caso || !caso.logo) return null;
                 return (
                   <li key={id}>
                     <Link

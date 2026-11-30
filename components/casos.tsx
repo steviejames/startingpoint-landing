@@ -1,21 +1,28 @@
 "use client";
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useInView, useScroll, useSpring, useTransform } from "motion/react";
 import {
   ArrowUpRight,
   Calculator,
   CreditCard,
+  BellRing,
   DoorOpen,
+  FolderSearch,
+  Gamepad2,
   LayoutDashboard,
   Mail,
   MailOpen,
   MonitorSmartphone,
+  Newspaper,
+  Radar,
   School,
+  Share2,
   ShoppingCart,
   Smartphone,
   UserRound,
   Users,
+  Zap,
 } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { casos, type Caso, type IconeCaso } from "@/lib/casos";
@@ -35,7 +42,72 @@ const icones: Record<IconeCaso, React.ElementType> = {
   encarregado: Users,
   porta: DoorOpen,
   convite: MailOpen,
+  jogo: Gamepad2,
+  "tempo-real": Zap,
+  radar: Radar,
+  alerta: BellRing,
+  dossie: FolderSearch,
 };
+
+/* Sentinela não tem página pública e o painel real mostra dados de clientes.
+   Em vez de uma captura, um desenho do que o painel faz, com exemplos inventados. */
+const mencoes = [
+  { icone: Newspaper, fonte: "Portal noticioso", texto: "Notícia sobre a organização", risco: 12, nivel: "Baixo", cor: "#4f9d5d" },
+  { icone: Share2, fonte: "Rede social", texto: "Publicação com alegação por confirmar", risco: 78, nivel: "Alto", cor: "#c04336" },
+  { icone: Newspaper, fonte: "Portal noticioso", texto: "Entrevista citada fora de contexto", risco: 41, nivel: "Médio", cor: "#c2872c" },
+  { icone: Share2, fonte: "Rede social", texto: "Comentário partilhado em grupos", risco: 23, nivel: "Baixo", cor: "#4f9d5d" },
+];
+
+function IlustracaoSentinela() {
+  const ref = useRef<HTMLDivElement>(null);
+  const visivel = useInView(ref, { amount: 0.4 });
+  const [activa, setActiva] = useState(0);
+  useEffect(() => {
+    if (!visivel) return;
+    const id = setInterval(() => setActiva((a) => (a + 1) % mencoes.length), 1700);
+    return () => clearInterval(id);
+  }, [visivel]);
+
+  return (
+    <div ref={ref} className="flex h-full flex-col gap-2 p-4 md:gap-2.5 md:p-5">
+      <div className="flex items-center justify-between text-xs text-bruma">
+        <span className="font-medium text-gelo">Menções de hoje</span>
+        <span className="rounded-full border border-white/10 px-2 py-0.5">Ilustração</span>
+      </div>
+      {mencoes.map((m, i) => {
+        const on = i === activa;
+        return (
+          <div
+            key={m.texto}
+            className={cn(
+              "flex flex-1 items-center gap-3 rounded-xl border px-3 transition-colors duration-500 md:px-4",
+              on ? "border-white/25 bg-white/[0.07]" : "border-white/10 bg-white/[0.03]"
+            )}
+          >
+            <m.icone className={cn("size-4 shrink-0 transition-colors duration-500 md:size-5", on ? "text-white" : "text-bruma")} aria-hidden />
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-xs text-gelo md:text-sm">{m.texto}</div>
+              <div className="mt-1.5 flex items-center gap-2">
+                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                  <motion.span
+                    className="block h-full rounded-full"
+                    style={{ backgroundColor: m.cor }}
+                    animate={{ width: on ? `${m.risco}%` : "8%" }}
+                    transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
+                  />
+                </span>
+                <span className="w-6 text-right font-mono text-[0.7rem] tabular-nums text-gelo">{m.risco}</span>
+              </div>
+            </div>
+            <span className="hidden w-[5.5rem] shrink-0 rounded-full border px-2 py-0.5 text-center text-[0.7rem] sm:block" style={{ borderColor: `${m.cor}66`, color: m.cor }}>
+              {on && m.nivel === "Alto" ? "Alerta enviado" : `Risco ${m.nivel.toLowerCase()}`}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
   const alvo = useRef<HTMLDivElement>(null);
@@ -43,10 +115,11 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
   const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22 });
   // o site desliza dentro da moldura até ao fim da captura (a moldura é 16:11)
   const altura = caso.alturaCaptura ?? 2700;
-  const fim = (1 - 11 / 16 / (altura / 1440)) * 100;
+  const fim = Math.max(0, (1 - 11 / 16 / (altura / 1440)) * 100);
   const deslize = useTransform(p, [0.48, 0.95], ["0%", `-${fim.toFixed(1)}%`]);
   const rodaY = useTransform(p, [0.1, 0.45], [invertido ? 14 : -14, 0]);
   const rodaX = useTransform(p, [0.1, 0.45], [8, 0]);
+  const IconePrincipal = icones[caso.entregas[0].icone];
 
   return (
     <div
@@ -65,22 +138,28 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
 
       <BlurFade inView delay={0.1} className={cn("relative", invertido && "lg:order-2")}>
         <div className="flex items-center gap-4">
-          <span
-            className={cn(
-              "flex h-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-[0_0_40px_-8px_var(--acento)]",
-              caso.logoForma === "largo" ? "w-36 px-3" : "w-16",
-              caso.logoForma === "cheio" ? "p-0" : "p-2"
-            )}
-          >
-            <Image
-              src={caso.logo}
-              alt=""
-              width={caso.logoDim?.[0] ?? 600}
-              height={caso.logoDim?.[1] ?? 600}
-              unoptimized={caso.logo.endsWith(".svg")}
-              className="h-auto w-full"
-            />
-          </span>
+          {caso.logo ? (
+            <span
+              className={cn(
+                "flex h-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-[0_0_40px_-8px_var(--acento)]",
+                caso.logoForma === "largo" ? "w-36 px-3" : "w-16",
+                caso.logoForma === "cheio" ? "p-0" : "p-2"
+              )}
+            >
+              <Image
+                src={caso.logo}
+                alt=""
+                width={caso.logoDim?.[0] ?? 600}
+                height={caso.logoDim?.[1] ?? 600}
+                unoptimized={caso.logo.endsWith(".svg")}
+                className="h-auto w-full"
+              />
+            </span>
+          ) : (
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-(--acento) text-white shadow-[0_0_40px_-8px_var(--acento)]">
+              <IconePrincipal className="size-8" aria-hidden />
+            </span>
+          )}
           <div>
             <h3 className="text-2xl font-medium tracking-[-0.02em] text-white md:text-3xl">{caso.nome}</h3>
             <p className="text-bruma">{caso.tipo}</p>
@@ -123,15 +202,17 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
           ))}
         </ul>
 
-        <a
-          href={caso.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-medium text-gelo transition-colors hover:border-(--acento-claro) hover:bg-white/5"
-        >
-          Ver {caso.dominio}
-          <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-        </a>
+        {caso.href && (
+          <a
+            href={caso.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-medium text-gelo transition-colors hover:border-(--acento-claro) hover:bg-white/5"
+          >
+            Ver {caso.dominio}
+            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+          </a>
+        )}
       </BlurFade>
 
       <div className={cn("relative [perspective:1400px]", invertido && "lg:order-1")}>
@@ -148,16 +229,20 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
             <span className="mx-auto rounded-full bg-white/5 px-4 py-1 font-mono text-xs text-bruma">{caso.dominio}</span>
           </div>
           <div className="relative aspect-[16/11] overflow-hidden">
-            <motion.div style={{ y: deslize }} className="absolute inset-x-0 top-0">
-              <Image
-                src={caso.captura}
-                alt={caso.alt}
-                width={1440}
-                height={altura}
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="h-auto w-full"
-              />
-            </motion.div>
+            {caso.captura ? (
+              <motion.div style={{ y: deslize }} className="absolute inset-x-0 top-0">
+                <Image
+                  src={caso.captura}
+                  alt={caso.alt ?? ""}
+                  width={1440}
+                  height={altura}
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="h-auto w-full"
+                />
+              </motion.div>
+            ) : (
+              caso.ilustracao === "sentinela" && <IlustracaoSentinela />
+            )}
           </div>
           <FeixeBorda size={160} duration={7} colorFrom={caso.acentoClaro} colorTo={caso.acento} borderWidth={1.5} />
         </motion.div>

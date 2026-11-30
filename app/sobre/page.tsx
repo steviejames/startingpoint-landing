@@ -39,7 +39,8 @@ const schema = {
   about: { "@id": `${SITE.url}/#empresa` },
 };
 
-const produtos = casos.filter((c) => c.tipo.startsWith("Produto nosso"));
+const produtos = casos.filter((c) => c.nosso);
+const lista = (nomes: string[]) => (nomes.length > 1 ? `${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}` : nomes.join(""));
 const servicosGerais = servicos.filter((s) => s.grupo === "servico");
 const sistemas = servicos.filter((s) => s.grupo === "sistema");
 
@@ -128,8 +129,8 @@ export default function PaginaSobre() {
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <h2 className="text-4xl font-semibold tracking-[-0.035em] text-white md:text-5xl">Trabalho feito</h2>
           <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-gelo/75">
-            Os nossos projectos estão no ar e podem ser visitados. Entre eles estão dois produtos nossos:{" "}
-            {produtos.map((p) => p.nome).join(" e ")}.
+            Os nossos projectos estão em produção. Entre eles estão {produtos.length} produtos nossos:{" "}
+            {lista(produtos.map((p) => p.nome))}.
           </p>
           <Chips itens={casos.map((c) => ({ href: `/portefolio#${c.id}`, nome: c.nome }))} />
         </div>

@@ -13,7 +13,12 @@ export type IconeCaso =
   | "escola"
   | "encarregado"
   | "porta"
-  | "convite";
+  | "convite"
+  | "jogo"
+  | "tempo-real"
+  | "radar"
+  | "alerta"
+  | "dossie";
 
 export type Caso = {
   id: string;
@@ -22,18 +27,25 @@ export type Caso = {
   resumo: string;
   entregas: { icone: IconeCaso; nome: string }[];
   modulos: string[];
-  href: string;
+  /** endereço público; sem ele o caso não tem botão de visita */
+  href?: string;
+  /** texto da barra da moldura: o domínio, ou o nome quando não há site público */
   dominio: string;
-  logo: string;
+  /** logótipo; sem ele mostra-se o primeiro ícone das entregas */
+  logo?: string;
   /** "largo": logótipo horizontal; "cheio": imagem quadrada que ocupa o quadro todo */
   logoForma?: "largo" | "cheio";
   /** largura e altura do ficheiro do logótipo (600 × 600 por omissão) */
   logoDim?: [number, number];
   /** captura do site público, com 1440 px de largura */
-  captura: string;
+  captura?: string;
+  /** desenho animado em vez da captura, para produtos sem página pública */
+  ilustracao?: "sentinela";
   /** altura da captura em píxeis (2700 por omissão) */
   alturaCaptura?: number;
-  alt: string;
+  alt?: string;
+  /** produto da própria Starting Point */
+  nosso?: boolean;
   /** cor da marca do cliente: realça o caso sem sair do tema */
   acento: string;
   acentoClaro: string;
@@ -87,6 +99,7 @@ export const casos: Caso[] = [
   },
   {
     id: "gescolar",
+    nosso: true,
     destaque: true,
     nome: "GesColar",
     tipo: "Produto nosso para escolas",
@@ -110,6 +123,7 @@ export const casos: Caso[] = [
   },
   {
     id: "convite-digital",
+    nosso: true,
     nome: "Convite Digital",
     tipo: "Produto nosso para festas e eventos",
     resumo: "Convites digitais com confirmação de presença e passe de entrada com QR.",
@@ -128,6 +142,46 @@ export const casos: Caso[] = [
     alt: "Página inicial do Convite Digital",
     acento: "#7c3aed",
     acentoClaro: "#c4b5fd",
+  },
+  {
+    id: "burrinho",
+    nosso: true,
+    nome: "Burrinho",
+    tipo: "Jogo nosso de palavras",
+    resumo: "Joga-se com os amigos, letra a letra. Quem erra leva uma letra de B-U-R-R-I-N-H-O.",
+    entregas: [
+      { icone: "jogo", nome: "Jogo na web" },
+      { icone: "tempo-real", nome: "Partidas em tempo real" },
+      { icone: "app", nome: "App Android em testes" },
+    ],
+    modulos: ["Salas privadas por link", "Jogo rápido", "Treino contra bots", "Entrada com Google", "Categorias ao acaso", "Sons e música"],
+    href: "https://burrinho.startingpoint.ao",
+    dominio: "burrinho.startingpoint.ao",
+    logo: "/portfolio/burrinho-logo.png",
+    logoForma: "cheio",
+    logoDim: [1024, 1024],
+    captura: "/portfolio/burrinho-site.jpg",
+    alturaCaptura: 990,
+    alt: "Ecrã de entrada do jogo Burrinho",
+    acento: "#ee7230",
+    acentoClaro: "#ffd23f",
+  },
+  {
+    id: "sentinela",
+    nosso: true,
+    nome: "Sentinela",
+    tipo: "Produto nosso de monitorização de reputação",
+    resumo: "Vigia portais noticiosos e redes sociais angolanas e avisa quando o que se publica sobre uma organização exige resposta.",
+    entregas: [
+      { icone: "radar", nome: "Painel de menções" },
+      { icone: "alerta", nome: "Alertas por email" },
+      { icone: "dossie", nome: "Casos e dossiês" },
+    ],
+    modulos: ["Recolha contínua", "Triagem sem IA", "Análise por agente de IA", "Risco, relevância e urgência", "Estimativas, nunca veredictos"],
+    dominio: "Sentinela",
+    ilustracao: "sentinela",
+    acento: "#4f9d5d",
+    acentoClaro: "#8fd19b",
   },
   {
     id: "emana",
