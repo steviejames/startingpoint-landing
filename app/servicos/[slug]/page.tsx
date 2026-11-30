@@ -116,8 +116,8 @@ export default async function PaginaServico({ params }: Props) {
                       href="/#portefolio"
                       className="group flex items-center gap-5 rounded-3xl border border-white/10 bg-noite-2 p-6 transition-colors hover:border-ciano/40"
                     >
-                      <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-white p-2">
-                        <Image src={caso.logo} alt="" width={600} height={600} className="h-auto w-full" />
+                      <span className={`flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ${c === "gescolar" ? "" : "p-2"}`}>
+                        <Image src={caso.logo} alt="" width={600} height={600} unoptimized={caso.logo.endsWith(".svg")} className="h-auto w-full" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-xl font-medium text-white">{caso.nome}</span>

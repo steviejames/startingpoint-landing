@@ -4,10 +4,17 @@ import Image from "next/image";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import {
   ArrowUpRight,
+  Calculator,
+  CreditCard,
+  DoorOpen,
   LayoutDashboard,
+  Mail,
   MonitorSmartphone,
+  School,
+  ShoppingCart,
   Smartphone,
   UserRound,
+  Users,
 } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { FeixeBorda } from "./pausa";
@@ -19,10 +26,17 @@ type Caso = {
   resumo: string;
   entregas: { icone: React.ElementType; nome: string }[];
   modulos: string[];
-  href: string;
+  href?: string;
   dominio: string;
   logo: string;
+  /** "largo": logótipo horizontal; "cheio": imagem quadrada que ocupa o quadro todo */
+  logoForma?: "largo" | "cheio";
+  /** largura e altura do ficheiro do logótipo (600 × 600 por omissão) */
+  logoDim?: [number, number];
+  /** captura do site público, com 1440 px de largura */
   captura: string;
+  /** altura da captura em píxeis (2700 por omissão) */
+  alturaCaptura?: number;
   alt: string;
   /* cor da marca do cliente: realça o caso sem sair do tema */
   acento: string;
@@ -49,6 +63,26 @@ const casos: Caso[] = [
     acentoClaro: "#f87171",
   },
   {
+    nome: "China Express",
+    tipo: "Importação da China para Angola",
+    resumo: "A loja online onde se compra do stock ou se encomenda da China, com pagamento e rastreio.",
+    entregas: [
+      { icone: ShoppingCart, nome: "Loja online" },
+      { icone: LayoutDashboard, nome: "Painel de gestão" },
+      { icone: CreditCard, nome: "Pagamentos online" },
+    ],
+    modulos: ["Pedidos de importação com cotação", "Multicaixa Express e referência", "Rastreio de encomendas", "Gestão de stock", "Promoções", "Relatórios de vendas"],
+    href: "https://www.chinaexpress.ao",
+    dominio: "chinaexpress.ao",
+    logo: "/portfolio/chinaexpress-logo.png",
+    logoForma: "largo",
+    logoDim: [501, 225],
+    captura: "/portfolio/chinaexpress-site.jpg",
+    alt: "Página inicial da loja online da China Express",
+    acento: "#0e9ae6",
+    acentoClaro: "#7dd3fc",
+  },
+  {
     nome: "Emana Saúde & Bem-Estar",
     tipo: "Clínica em Talatona, Luanda",
     resumo: "O site da clínica e o portal onde a equipa gere pacientes, médicos e serviços.",
@@ -66,14 +100,56 @@ const casos: Caso[] = [
     acento: "#a0584a",
     acentoClaro: "#e0a898",
   },
+  {
+    nome: "CrediNova",
+    tipo: "Microcrédito",
+    resumo: "O site onde se simula e pede um crédito em um minuto, e o email da equipa.",
+    entregas: [
+      { icone: MonitorSmartphone, nome: "Website institucional" },
+      { icone: Calculator, nome: "Simulador de crédito" },
+      { icone: Mail, nome: "Email profissional" },
+    ],
+    modulos: ["Pedido de crédito em 1 minuto", "Produtos de crédito", "Contacto por WhatsApp", "Caixas @credinova.ao"],
+    href: "https://www.credinova.ao",
+    dominio: "credinova.ao",
+    logo: "/portfolio/credinova-logo.svg",
+    logoForma: "largo",
+    logoDim: [2932, 788],
+    captura: "/portfolio/credinova-site.jpg",
+    alt: "Página inicial do site da CrediNova",
+    acento: "#ea6a12",
+    acentoClaro: "#fdba74",
+  },
+  {
+    nome: "GesColar",
+    tipo: "Produto nosso para escolas",
+    resumo: "Gestão escolar feita para Angola: o dia inteiro da escola, da portaria à pauta.",
+    entregas: [
+      { icone: School, nome: "Plataforma para escolas" },
+      { icone: Users, nome: "Portal do encarregado" },
+      { icone: DoorOpen, nome: "Portaria com QR" },
+    ],
+    modulos: ["Propinas por Multicaixa Express e Unitel Money", "Recibo na hora", "Turmas e horários", "Pautas", "Um menu por papel"],
+    href: "https://gescolar.startingpoint.ao",
+    dominio: "gescolar.startingpoint.ao",
+    logo: "/portfolio/gescolar-logo.png",
+    logoForma: "cheio",
+    captura: "/portfolio/gescolar-site.jpg",
+    alturaCaptura: 2121,
+    alt: "Página inicial da GesColar",
+    acento: "#eab308",
+    acentoClaro: "#fde047",
+  },
 ];
 
 function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
   const alvo = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: alvo, offset: ["start end", "end start"] });
   const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22 });
-  // o site desliza dentro da moldura e a moldura endireita-se à medida que se desce
-  const deslize = useTransform(p, [0.48, 0.95], ["0%", "-62%"]);
+  // o site desliza dentro da moldura até ao fim da captura (a moldura é 16:11)
+  const altura = caso.alturaCaptura ?? 2700;
+  const fim = (1 - 11 / 16 / (altura / 1440)) * 100;
+  const deslize = useTransform(p, [0.48, 0.95], ["0%", `-${fim.toFixed(1)}%`]);
   const rodaY = useTransform(p, [0.1, 0.45], [invertido ? 14 : -14, 0]);
   const rodaX = useTransform(p, [0.1, 0.45], [8, 0]);
 
@@ -93,8 +169,21 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
 
       <BlurFade inView delay={0.1} className={cn("relative", invertido && "lg:order-2")}>
         <div className="flex items-center gap-4">
-          <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-[0_0_40px_-8px_var(--acento)]">
-            <Image src={caso.logo} alt="" width={600} height={600} className="h-auto w-full" />
+          <span
+            className={cn(
+              "flex h-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-[0_0_40px_-8px_var(--acento)]",
+              caso.logoForma === "largo" ? "w-36 px-3" : "w-16",
+              caso.logoForma === "cheio" ? "p-0" : "p-2"
+            )}
+          >
+            <Image
+              src={caso.logo}
+              alt=""
+              width={caso.logoDim?.[0] ?? 600}
+              height={caso.logoDim?.[1] ?? 600}
+              unoptimized={caso.logo.endsWith(".svg")}
+              className="h-auto w-full"
+            />
           </span>
           <div>
             <h3 className="text-2xl font-medium tracking-[-0.02em] text-white md:text-3xl">{caso.nome}</h3>
@@ -135,15 +224,17 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
           ))}
         </ul>
 
-        <a
-          href={caso.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-medium text-gelo transition-colors hover:border-(--acento-claro) hover:bg-white/5"
-        >
-          Ver {caso.dominio}
-          <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-        </a>
+        {caso.href && (
+          <a
+            href={caso.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-medium text-gelo transition-colors hover:border-(--acento-claro) hover:bg-white/5"
+          >
+            Ver {caso.dominio}
+            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+          </a>
+        )}
       </BlurFade>
 
       <div className={cn("relative [perspective:1400px]", invertido && "lg:order-1")}>
@@ -165,7 +256,7 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
                 src={caso.captura}
                 alt={caso.alt}
                 width={1440}
-                height={2700}
+                height={altura}
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="h-auto w-full"
               />

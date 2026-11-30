@@ -13,7 +13,7 @@ export type Servico = {
   h1: [string, string];
   intro: string;
   inclui: { nome: string; texto: string }[];
-  casos: ("kings" | "emana")[];
+  casos: ("kings" | "chinaexpress" | "emana" | "credinova" | "gescolar")[];
   faq: Pergunta[];
 };
 
@@ -41,7 +41,7 @@ export const servicos: Servico[] = [
       { nome: "Segurança", texto: "Perfis de acesso, registo de auditoria e entrada com dois passos." },
       { nome: "Manutenção", texto: "Correcções, novas versões e suporte depois do arranque." },
     ],
-    casos: ["kings", "emana"],
+    casos: ["kings", "emana", "gescolar"],
     faq: [
       CUSTO("desenvolver um software à medida"),
       {
@@ -111,7 +111,7 @@ export const servicos: Servico[] = [
       { nome: "Ligado ao seu sistema", texto: "O site pode mostrar planos, horários ou produtos do seu portal." },
       { nome: "Domínio e alojamento", texto: "Registamos o domínio e pomos o site no ar." },
     ],
-    casos: ["kings", "emana"],
+    casos: ["chinaexpress", "kings", "emana", "credinova"],
     faq: [
       CUSTO("criar um site"),
       {
@@ -146,7 +146,7 @@ export const servicos: Servico[] = [
       { nome: "Facturação certificada", texto: "Ligação a software de facturação certificado pela AGT." },
       { nome: "Reconciliação e relatórios", texto: "O que foi pago, o que falta e a quem." },
     ],
-    casos: ["kings"],
+    casos: ["chinaexpress", "kings"],
     faq: [
       {
         p: "O que é preciso para receber por Multicaixa Express no meu site?",
@@ -184,7 +184,7 @@ export const servicos: Servico[] = [
       { nome: "Caixas para a equipa", texto: "Criamos, repomos palavras-passe e removemos caixas quando a equipa muda." },
       { nome: "Espaço que cresce", texto: "Começa com o que precisa e aumenta quando for preciso." },
     ],
-    casos: [],
+    casos: ["credinova"],
     faq: [
       {
         p: "Preciso de ter já um domínio?",
@@ -260,7 +260,7 @@ export const servicos: Servico[] = [
       { nome: "Tesouraria", texto: "Recebimentos, pagamentos e reconciliação." },
       { nome: "Relatórios e permissões", texto: "Indicadores por área e acesso por perfil." },
     ],
-    casos: [],
+    casos: ["gescolar"],
     faq: [
       {
         p: "O que é um ERP?",
@@ -399,9 +399,24 @@ export const casosResumo = {
     texto: "Website, portal de gestão e app para alunos e professores.",
     logo: "/portfolio/kings-logo.png",
   },
+  chinaexpress: {
+    nome: "China Express",
+    texto: "Loja online com pedidos de importação, pagamentos e rastreio.",
+    logo: "/portfolio/chinaexpress-logo.png",
+  },
   emana: {
     nome: "Emana Saúde & Bem-Estar",
     texto: "Website da clínica, portal de gestão e área do paciente.",
     logo: "/portfolio/emana-logo.png",
+  },
+  credinova: {
+    nome: "CrediNova",
+    texto: "Website com simulador de crédito e email profissional.",
+    logo: "/portfolio/credinova-logo.svg",
+  },
+  gescolar: {
+    nome: "GesColar",
+    texto: "Gestão escolar feita para Angola, da portaria à pauta.",
+    logo: "/portfolio/gescolar-logo.png",
   },
 } as const;
