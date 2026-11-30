@@ -11,7 +11,7 @@ import { SITE } from "@/lib/site";
 
 const TITULO = "Portefólio: sites, apps e sistemas feitos em Angola";
 const DESCRICAO =
-  "Projectos da Starting Point: KINGS Jiu-Jítsu, China Express, GesColar, Convite Digital, Emana e CrediNova. Sites, lojas online, apps e sistemas de gestão.";
+  "Projectos da Starting Point: KINGS Jiu-Jítsu, Chinaexpress, GesColar, Convite Digital, Emana e CrediNova. Sites, lojas online, apps e sistemas de gestão.";
 
 export const metadata: Metadata = {
   title: TITULO,

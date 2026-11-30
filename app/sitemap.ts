@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE.url, lastModified: agora, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE.url}/portefolio`, lastModified: agora, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE.url}/orcamento`, lastModified: agora, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/sobre`, lastModified: agora, changeFrequency: "monthly", priority: 0.7 },
     ...servicos.map((s) => ({
       url: `${SITE.url}/servicos/${s.slug}`,

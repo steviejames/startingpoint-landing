@@ -12,7 +12,7 @@ import { Passos } from "@/components/passos";
 import { servicoPorSlug, servicos } from "@/lib/servicos";
 import { casoPorId } from "@/lib/casos";
 import { schemaCaminho, schemaFaq, schemaServico } from "@/lib/schema";
-import { SITE, mailtoProposta } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -72,12 +72,12 @@ export default async function PaginaServico({ params }: Props) {
           <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-gelo/70 md:text-xl">{s.intro}</p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href={mailtoProposta(s.nome)}
+            <Link
+              href={`/orcamento?servico=${s.slug}`}
               className="rounded-full bg-eletrico px-8 py-4 font-medium text-white shadow-[0_0_50px_-8px_rgb(47_91_255/0.9)] transition-shadow hover:shadow-[0_0_60px_-4px_rgb(47_91_255/1)]"
             >
-              Pedir proposta
-            </a>
+              Pedir orçamento
+            </Link>
             <Link
               href="/portefolio"
               className="rounded-full border border-white/15 px-7 py-4 font-medium text-gelo transition-colors hover:border-white/40 hover:bg-white/5"

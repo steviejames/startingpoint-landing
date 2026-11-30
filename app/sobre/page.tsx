@@ -8,7 +8,7 @@ import { Pausa } from "@/components/pausa";
 import { Passos } from "@/components/passos";
 import { casos } from "@/lib/casos";
 import { servicos } from "@/lib/servicos";
-import { SITE, mailtoProposta } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 const TITULO = "Empresa de software em Luanda, Angola";
 const DESCRICAO =
@@ -148,8 +148,12 @@ export default function PaginaSobre() {
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <h2 className="text-4xl font-semibold tracking-[-0.035em] text-white md:text-5xl">Onde estamos</h2>
           <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-gelo/75">
-            Estamos em Luanda e trabalhamos com empresas de Angola. O primeiro passo é uma conversa: escreva para{" "}
-            <a href={mailtoProposta("Conversa inicial")} className="text-white underline decoration-ciano/60 underline-offset-4 hover:decoration-ciano">
+            Estamos em Luanda e trabalhamos com empresas de Angola. O primeiro passo é uma conversa:{" "}
+            <Link href="/orcamento" className="text-white underline decoration-ciano/60 underline-offset-4 hover:decoration-ciano">
+              peça um orçamento
+            </Link>{" "}
+            ou escreva para{" "}
+            <a href={`mailto:${SITE.email}`} className="text-white underline decoration-ciano/60 underline-offset-4 hover:decoration-ciano">
               {SITE.email}
             </a>
             .

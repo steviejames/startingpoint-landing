@@ -36,10 +36,10 @@ export const Navbar = () => {
             </Link>
           ))}
           <Link
-            href="/#contacto"
+            href="/orcamento"
             className="rounded-full bg-eletrico px-5 py-2.5 font-medium text-white transition-shadow hover:shadow-[0_0_24px_rgb(47_91_255/0.8)]"
           >
-            Falar connosco
+            Pedir orçamento
           </Link>
         </div>
 
@@ -68,11 +68,11 @@ export const Navbar = () => {
               </Link>
             ))}
             <Link
-              href="/#contacto"
+              href="/orcamento"
               onClick={() => setIsOpen(false)}
               className="mt-2 rounded-full bg-eletrico py-3 text-center font-medium text-white"
             >
-              Falar connosco
+              Pedir orçamento
             </Link>
           </motion.div>
         )}

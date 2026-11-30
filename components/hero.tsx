@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowDown } from "lucide-react";
 import { WordRotate } from "@/components/ui/word-rotate";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
@@ -8,6 +9,7 @@ import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { HeroGlobo, HeroParticulas } from "./hero-fundo";
 
 export const Hero = () => {
+  const router = useRouter();
   return (
     <section className="relative flex min-h-[100svh] flex-col items-center overflow-hidden pt-32 md:pt-40">
       <div className="grelha-fina pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,#000_20%,transparent_100%)]" aria-hidden />
@@ -36,13 +38,13 @@ export const Hero = () => {
 
         <div className="entra-suave mt-10 flex flex-wrap items-center justify-center gap-4 [animation-delay:200ms]">
           <ShimmerButton
-            onClick={() => document.getElementById("contacto")?.scrollIntoView()}
+            onClick={() => router.push("/orcamento")}
             background="#2f5bff"
             shimmerColor="#5ee7ff"
             shimmerSize="0.1em"
             className="px-8 py-4 text-base font-medium shadow-[0_0_50px_-8px_rgb(47_91_255/0.9)]"
           >
-            Falar connosco
+            Pedir orçamento
           </ShimmerButton>
           <Link
             href="/#servicos"

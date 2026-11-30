@@ -8,7 +8,7 @@ type Item = { nome: string; href: string; logo: string; mascara?: boolean };
 
 const itens: Item[] = [
   { nome: "Sanjila", href: "https://www.sanjila.ao", logo: "/partners/sanjila.png", mascara: true },
-  { nome: "China Express", href: "https://chinaexpress.ao", logo: "/partners/china.png" },
+  { nome: "Chinaexpress", href: "https://chinaexpress.ao", logo: "/partners/china.png" },
   { nome: "Convite Digital", href: "https://convitedigital.ao", logo: "/partners/convite.png" },
   { nome: "Sky Business Hub", href: "https://sbhub.ao", logo: "/partners/sbhub.png" },
   { nome: "Morada Certa", href: "https://www.instagram.com/moradacerta.ao/", logo: "/partners/morada.png" },

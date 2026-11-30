@@ -492,7 +492,7 @@ export const faqGeral: Pergunta[] = [
     r: "Isso é com a Sanjila, a empresa do nosso ecossistema dedicada ao atendimento por voz e por texto.",
   },
   {
-    p: "Como peço uma proposta?",
-    r: "Escreva para geral@startingpoint.ao a dizer o que precisa. Depois de uma conversa, enviamos uma proposta por escrito com o âmbito, o prazo e o preço.",
+    p: "Como peço um orçamento?",
+    r: "Preencha o pedido de orçamento no site: são três perguntas. Depois de uma conversa, enviamos uma proposta por escrito com o âmbito, o prazo e o preço. Também pode escrever para geral@startingpoint.ao.",
   },
 ];

@@ -66,7 +66,7 @@ export const casos: Caso[] = [
   {
     id: "china-express",
     destaque: true,
-    nome: "China Express",
+    nome: "Chinaexpress",
     tipo: "Importação da China para Angola",
     resumo: "A loja online onde se compra do stock ou se encomenda da China, com pagamento e rastreio.",
     entregas: [
@@ -81,7 +81,7 @@ export const casos: Caso[] = [
     logoForma: "largo",
     logoDim: [501, 225],
     captura: "/portfolio/chinaexpress-site.jpg",
-    alt: "Página inicial da loja online da China Express",
+    alt: "Página inicial da loja online da Chinaexpress",
     acento: "#0e9ae6",
     acentoClaro: "#7dd3fc",
   },

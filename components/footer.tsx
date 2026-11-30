@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Check, Copy } from "lucide-react";
 import { Meteors } from "@/components/ui/meteors";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
@@ -11,6 +12,7 @@ import { servicos } from "@/lib/servicos";
 const EMAIL = "geral@startingpoint.ao";
 
 export const Footer = ({ hideCTA = false }: { hideCTA?: boolean }) => {
+  const router = useRouter();
   const [copiado, setCopiado] = useState(false);
 
   const copiar = async () => {
@@ -41,20 +43,20 @@ export const Footer = ({ hideCTA = false }: { hideCTA?: boolean }) => {
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <ShimmerButton
-                onClick={() => (window.location.href = `mailto:${EMAIL}`)}
+                onClick={() => router.push("/orcamento")}
                 background="#2f5bff"
                 shimmerColor="#5ee7ff"
                 shimmerSize="0.1em"
                 className="px-8 py-4 text-base font-medium shadow-[0_0_50px_-8px_rgb(47_91_255/0.9)]"
               >
-                {EMAIL}
+                Pedir orçamento
               </ShimmerButton>
               <button
                 onClick={copiar}
                 className="flex items-center gap-2 rounded-full border border-white/15 px-6 py-4 text-gelo/85 transition-colors hover:border-white/40 hover:bg-white/5"
               >
                 {copiado ? <Check className="size-4 text-sinal" aria-hidden /> : <Copy className="size-4" aria-hidden />}
-                <span aria-live="polite">{copiado ? "Email copiado" : "Copiar email"}</span>
+                <span aria-live="polite">{copiado ? "Email copiado" : EMAIL}</span>
               </button>
             </div>
           </BlurFade>

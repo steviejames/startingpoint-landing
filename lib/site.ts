@@ -8,6 +8,3 @@ export const SITE = {
   descricao:
     "Empresa de tecnologia em Luanda: software à medida, ERP, aplicações móveis, sites, pagamentos Multicaixa Express, email profissional e domínios .ao.",
 };
-
-export const mailtoProposta = (assunto: string) =>
-  `mailto:${SITE.email}?subject=${encodeURIComponent(`Pedido de proposta: ${assunto}`)}`;
