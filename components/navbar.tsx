@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react";
 const links = [
   { href: "/#servicos", label: "Serviços" },
   { href: "/portefolio", label: "Portefólio" },
+  { href: "/blog", label: "Blog" },
   { href: "/#metodo", label: "Método" },
   { href: "/#ecossistema", label: "Ecossistema" },
   { href: "/jobs", label: "Vagas" },
@@ -29,7 +30,7 @@ export const Navbar = () => {
           <span className="font-semibold tracking-tight">Starting Point</span>
         </Link>
 
-        <div className="hidden items-center gap-6 text-sm text-bruma md:flex">
+        <div className="hidden items-center gap-6 text-sm text-bruma lg:flex">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="transition-colors hover:text-white">
               {l.label}
@@ -45,7 +46,7 @@ export const Navbar = () => {
 
         <button
           onClick={() => setIsOpen((v) => !v)}
-          className="rounded-full p-2.5 md:hidden"
+          className="rounded-full p-2.5 lg:hidden"
           aria-expanded={isOpen}
           aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
         >
@@ -60,7 +61,7 @@ export const Navbar = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="mt-2 flex flex-col gap-1 rounded-3xl border border-white/10 bg-noite-2/95 p-4 text-lg text-gelo backdrop-blur-xl md:hidden"
+            className="mt-2 flex flex-col gap-1 rounded-3xl border border-white/10 bg-noite-2/95 p-4 text-lg text-gelo backdrop-blur-xl lg:hidden"
           >
             {links.map((l) => (
               <Link key={l.href} href={l.href} onClick={() => setIsOpen(false)} className="rounded-xl px-3 py-3">

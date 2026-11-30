@@ -10,6 +10,7 @@ import { Footer } from "@/components/footer";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { Pausa } from "@/components/pausa";
 import { Perguntas } from "@/components/perguntas";
+import { DoBlog } from "@/components/do-blog";
 import { JsonLd } from "@/components/json-ld";
 import { faqGeral } from "@/lib/servicos";
 import { schemaEmpresa, schemaFaq, schemaSite } from "@/lib/schema";
@@ -29,6 +30,7 @@ export default function Home() {
       <Pausa><Portfolio /></Pausa>
       <Pausa><Metodo /></Pausa>
       <Pausa><Ecosystem /></Pausa>
+      <DoBlog />
       <Perguntas />
       <Pausa><Footer /></Pausa>
     </main>
