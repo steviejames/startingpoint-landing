@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Lexend, JetBrains_Mono } from "next/font/google";
+import { Movimento } from "@/components/movimento";
 import "./globals.css";
-import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"] });
+const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const metadata: Metadata = {
-  title: "Starting Point",
-  description: "Tech Venture Studio em Angola",
+  title: "Starting Point — estúdio de tecnologia em Luanda",
+  description:
+    "Software à medida, pagamentos e facturação, email profissional e infraestrutura para empresas em Angola.",
 };
 
 export default function RootLayout({
@@ -16,9 +18,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt">
-      <body className={cn(inter.className, "min-h-screen bg-white font-sans antialiased text-slate-900 overflow-x-hidden selection:bg-blue-500/30")}>
-        {children}
+    <html lang="pt" className={`dark ${lexend.variable} ${jetbrains.variable}`}>
+      <body className="min-h-screen overflow-x-hidden font-sans antialiased selection:bg-eletrico/40">
+        <Movimento>{children}</Movimento>
       </body>
     </html>
   );

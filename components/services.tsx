@@ -1,93 +1,57 @@
-"use client";
 import React from "react";
-import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
-import { CardContainer, CardBody, CardItem } from "@/components/ui/3d-card";
-import { Code2, Paintbrush, Rocket } from "lucide-react";
-import { motion } from "framer-motion";
+import { MagicCard } from "@/components/ui/magic-card";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { cn } from "@/lib/utils";
+import { DemoEmail, DemoInfra, DemoPagamento, DemoTerminal } from "./demos";
+import { Sanjila } from "./sanjila";
+
+type Servico = {
+  nome: string;
+  linha: string;
+  demo: React.ReactNode;
+  classe: string;
+};
+
+const servicos: Servico[] = [
+  { nome: "Software à medida", linha: "Web, Android e iOS, feitos para o seu processo.", demo: <DemoTerminal />, classe: "md:col-span-2" },
+  { nome: "Pagamentos e facturação", linha: "Multicaixa Express e factura certificada.", demo: <DemoPagamento />, classe: "" },
+  { nome: "Email profissional", linha: "Com o seu domínio. Nós configuramos tudo.", demo: <DemoEmail />, classe: "" },
+  { nome: "Infraestrutura e domínios", linha: "Servidores vigiados, cópias de segurança e domínios .ao.", demo: <DemoInfra />, classe: "md:col-span-2" },
+];
 
 export const Services = () => {
-  const items = [
-    {
-      title: "Engenharia de Elite",
-      description: "Arquiteturas escaláveis com Next.js, TypeScript e soluções Cloud Native.",
-      header: (
-         <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 items-center justify-center border border-slate-200">
-            <Code2 className="w-16 h-16 text-neon-blue opacity-50" />
-         </div>
-      ),
-      icon: <Code2 className="h-4 w-4 text-neon-blue" />,
-      className: "md:col-span-2",
-    },
-    {
-      title: "Design de Produto",
-      description: "UX/UI Premium que converte utilizadores em clientes.",
-      header: (
-        <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 items-center justify-center border border-slate-200">
-            <Paintbrush className="w-16 h-16 text-pink-500 opacity-50" />
-        </div>
-      ),
-      icon: <Paintbrush className="h-4 w-4 text-pink-500" />,
-      className: "md:col-span-1",
-    },
-    {
-      title: "Venture Building",
-      description: "Do Zero ao Um. Estratégia, Growth e Market Fit para Startups.",
-      header: (
-        <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 items-center justify-center border border-slate-200">
-            <Rocket className="w-16 h-16 text-cyber-purple opacity-50" />
-        </div>
-      ),
-      icon: <Rocket className="h-4 w-4 text-cyber-purple" />,
-      className: "md:col-span-3",
-    },
-  ];
-
   return (
-    <section id="services" className="py-24 bg-white px-4 md:px-0 scroll-mt-24">
-      <div className="max-w-7xl mx-auto mb-16 px-4">
-        <h2 className="text-3xl md:text-5xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-b from-slate-900 to-slate-500 mb-4">
-          Nossos Serviços
-        </h2>
-        <p className="text-center text-slate-600 max-w-2xl mx-auto">
-          Expertise multidisciplinar para produtos digitais de impacto.
-        </p>
-      </div>
-      
-      <div className="max-w-7xl mx-auto px-4">
-         <div className="grid md:grid-cols-3 gap-8">
-            {items.map((item, i) => (
-                <div key={i} className={item.className}>
-                     <CardContainer className="py-0 h-full" containerClassName="py-0 h-full block">
-                       <CardBody className="w-full h-full relative group/card border-white/40 bg-white/60 backdrop-blur-xl border rounded-xl p-6 flex flex-col justify-between shadow-lg hover:shadow-xl transition-all hover:bg-white/70">
-                          <CardItem
-                            translateZ="50"
-                            className="w-full mt-4"
-                          >
-                            {item.header}
-                          </CardItem>
-                          <div className="mt-8">
-                            <CardItem
-                                translateZ="60"
-                                className="text-xl font-bold text-slate-800"
-                            >
-                                {item.title}
-                            </CardItem>
-                            <CardItem
-                                as="p"
-                                translateZ="50"
-                                className="text-slate-600 text-sm max-w-sm mt-2"
-                            >
-                                {item.description}
-                            </CardItem>
-                             <CardItem translateZ="40" className="mt-4">
-                                {item.icon}
-                             </CardItem>
-                          </div>
-                       </CardBody>
-                    </CardContainer>
+    <section id="servicos" className="relative overflow-x-clip py-24 md:py-32">
+      <div className="pointer-events-none absolute right-[-10%] top-1/3 h-[520px] w-[520px] rounded-full bg-eletrico/15 blur-[140px]" aria-hidden />
+      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
+        <BlurFade inView>
+          <h2 className="text-5xl font-semibold tracking-[-0.04em] text-white md:text-7xl">
+            O que <span className="texto-feixe">fazemos.</span>
+          </h2>
+        </BlurFade>
+
+        <div className="mt-14 grid gap-4 md:grid-cols-3">
+          {servicos.map((s, i) => (
+            <BlurFade key={s.nome} inView delay={0.06 * i} className={cn("rounded-3xl", s.classe)}>
+              <MagicCard
+                gradientSize={320}
+                gradientColor="#12204a"
+                gradientOpacity={0.9}
+                gradientFrom="#5ee7ff"
+                gradientTo="#2f5bff"
+                className="h-full rounded-3xl"
+              >
+                <div className="flex h-full flex-col p-6 md:p-7">
+                  <div className="mb-6 h-56">{s.demo}</div>
+                  <h3 className="mt-auto text-xl font-medium tracking-[-0.02em] text-white md:text-2xl">{s.nome}</h3>
+                  <p className="mt-1.5 text-pretty text-bruma">{s.linha}</p>
                 </div>
-            ))}
-         </div>
+              </MagicCard>
+            </BlurFade>
+          ))}
+        </div>
+
+        <Sanjila />
       </div>
     </section>
   );

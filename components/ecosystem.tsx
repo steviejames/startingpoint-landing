@@ -1,109 +1,95 @@
-import { BentoGrid, BentoGridItem } from "./ui/bento-grid";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { OrbitingCircles } from "@/components/ui/orbiting-circles";
+import { Ripple } from "@/components/ui/ripple";
+import { BlurFade } from "@/components/ui/blur-fade";
 
-const items = [
-  {
-    title: "Convite Digital",
-    description: "Soluções digitais modernas para eventos e celebrações.",
-    header: (
-      <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-neutral-100 to-neutral-200 p-4 items-center justify-center">
-        <Image src="/partners/convite.png" alt="Convite Digital" width={150} height={150} className="object-contain grayscale brightness-0 opacity-70 hover:opacity-100 transition-all duration-300" />
-      </div>
-    ),
-    icon: <ArrowUpRight className="h-4 w-4 text-neutral-500" />,
-    href: "https://convitedigital.ao",
-    className: "md:col-span-1",
-  },
-  {
-    title: "Sky Business Hub",
-    description: "O seu parceiro estratégico para negócios em Angola.",
-    header: (
-      <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-neutral-100 to-neutral-200 p-4 items-center justify-center">
-        <Image src="/partners/sbhub.png" alt="SBHub" width={150} height={150} className="object-contain grayscale brightness-0 opacity-70 hover:filter-none hover:opacity-100 transition-all duration-300" />
-      </div>
-    ),
-    icon: <ArrowUpRight className="h-4 w-4 text-neutral-500" />,
-    href: "https://sbhub.ao",
-    className: "md:col-span-1",
-  },
-  {
-    title: "Chinaexpress.ao",
-    description: "Serviços de logística e importação rápidos e seguros.",
-    header: (
-      <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-neutral-100 to-neutral-200 p-4 items-center justify-center">
-        <Image src="/partners/china.png" alt="China Express" width={150} height={150} className="object-contain grayscale brightness-0 opacity-70 hover:filter-none hover:opacity-100 transition-all duration-300" />
-      </div>
-    ),
-    icon: <ArrowUpRight className="h-4 w-4 text-neutral-500" />,
-    href: "https://chinaexpress.ao",
-    className: "md:col-span-1",
-  },
-  {
-    title: "Sanjila",
-    description: "Call Center com IA disponível 24/24h para o seu negócio.",
-    header: (
-      <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-neutral-100 to-neutral-200 p-4 items-center justify-center">
-        <div 
-          className="w-[150px] h-[150px] bg-black opacity-70 hover:opacity-100 hover:bg-[#28145d] transition-all duration-300 mask-center"
+type Item = { nome: string; href: string; logo: string; mascara?: boolean };
+
+const itens: Item[] = [
+  { nome: "Sanjila", href: "https://www.sanjila.ao", logo: "/partners/sanjila.png", mascara: true },
+  { nome: "China Express", href: "https://chinaexpress.ao", logo: "/partners/china.png" },
+  { nome: "Convite Digital", href: "https://convitedigital.ao", logo: "/partners/convite.png" },
+  { nome: "Sky Business Hub", href: "https://sbhub.ao", logo: "/partners/sbhub.png" },
+  { nome: "Morada Certa", href: "https://www.instagram.com/moradacerta.ao/", logo: "/partners/morada.png" },
+];
+
+function Logo({ it }: { it: Item }) {
+  return (
+    <a
+      href={it.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={it.nome}
+      className="flex size-full items-center justify-center rounded-full border border-white/10 bg-noite-2 p-3 shadow-[0_0_30px_-8px_rgb(47_91_255/0.8)] transition-transform hover:scale-110 hover:border-ciano/60"
+    >
+      {it.mascara ? (
+        <span
+          className="block size-full bg-white"
           style={{
-            maskImage: `url('/partners/sanjila.png')`,
-            maskSize: 'contain',
-            maskRepeat: 'no-repeat',
-            maskPosition: 'center',
-            WebkitMaskImage: `url('/partners/sanjila.png')`,
-            WebkitMaskSize: 'contain',
-            WebkitMaskRepeat: 'no-repeat',
-            WebkitMaskPosition: 'center'
+            maskImage: `url('${it.logo}')`,
+            WebkitMaskImage: `url('${it.logo}')`,
+            maskSize: "contain",
+            WebkitMaskSize: "contain",
+            maskRepeat: "no-repeat",
+            WebkitMaskRepeat: "no-repeat",
+            maskPosition: "center",
+            WebkitMaskPosition: "center",
           }}
         />
-      </div>
-    ),
-    icon: <ArrowUpRight className="h-4 w-4 text-neutral-500" />,
-    href: "https://sanjila.vercel.app/",
-    className: "md:col-span-2",
-  },
-  {
-    title: "Morada Certa",
-    description: "Encontre o imóvel dos seus sonhos com facilidade.",
-    header: (
-      <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-neutral-100 to-neutral-200 p-4 items-center justify-center">
-        <Image src="/partners/morada.png" alt="Morada Certa" width={150} height={150} className="object-contain grayscale brightness-0 opacity-70 hover:filter-none hover:opacity-100 transition-all duration-300" />
-      </div>
-    ),
-    icon: <ArrowUpRight className="h-4 w-4 text-neutral-500" />,
-    href: "https://www.instagram.com/moradacerta.ao/",
-    className: "md:col-span-1",
-  },
-];
+      ) : (
+        <Image src={it.logo} alt="" width={160} height={80} className="max-h-full w-full object-contain brightness-0 invert" />
+      )}
+    </a>
+  );
+}
 
 export function Ecosystem() {
   return (
-    <section id="ecosystem" className="py-20 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 px-4">
-          <h2 className="text-3xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-slate-900 to-slate-600 mb-4">
-            Nosso Ecossistema
+    <section id="ecossistema" className="relative overflow-hidden py-24 md:py-32">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:px-8 lg:grid-cols-[1fr_1.1fr]">
+        <BlurFade inView>
+          <h2 className="text-5xl font-semibold tracking-[-0.04em] text-white md:text-7xl">
+            À nossa <span className="texto-feixe">volta.</span>
           </h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-base md:text-lg">
-            Conheça as startups e empresas que impulsionamos com tecnologia e inovação.
+          <p className="mt-5 max-w-md text-pretty text-lg text-bruma">
+            Empresas e produtos que construímos ou que correm sobre a nossa tecnologia.
           </p>
+          <ul className="mt-8 flex flex-wrap gap-2.5">
+            {itens.map((it) => (
+              <li key={it.nome}>
+                <a
+                  href={it.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-gelo/85 transition-colors hover:border-ciano/50 hover:text-white"
+                >
+                  {it.nome}
+                  <ArrowUpRight className="size-4 text-bruma transition-colors group-hover:text-ciano" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </BlurFade>
+
+        <div className="relative mx-auto flex h-[420px] w-full max-w-[520px] items-center justify-center md:h-[520px]">
+          <Ripple mainCircleSize={140} mainCircleOpacity={0.18} numCircles={6} />
+          <div className="relative z-10 flex size-24 items-center justify-center rounded-[1.75rem] border border-white/15 bg-noite-2 shadow-[0_0_80px_-6px_rgb(47_91_255/0.95)] md:size-28">
+            <Image src="/logo-symbol.png" alt="Starting Point" width={117} height={150} className="logo-claro h-12 w-auto md:h-14" />
+          </div>
+          <OrbitingCircles radius={115} iconSize={72} duration={26} className="max-md:hidden">
+            {itens.slice(0, 2).map((it) => <Logo key={it.nome} it={it} />)}
+          </OrbitingCircles>
+          <OrbitingCircles radius={200} iconSize={84} duration={38} reverse className="max-md:hidden">
+            {itens.slice(2).map((it) => <Logo key={it.nome} it={it} />)}
+          </OrbitingCircles>
+          <OrbitingCircles radius={88} iconSize={56} duration={26} path={false} className="md:hidden">
+            {itens.slice(0, 2).map((it) => <Logo key={it.nome} it={it} />)}
+          </OrbitingCircles>
+          <OrbitingCircles radius={156} iconSize={62} duration={38} reverse path={false} className="md:hidden">
+            {itens.slice(2).map((it) => <Logo key={it.nome} it={it} />)}
+          </OrbitingCircles>
         </div>
-        
-        <BentoGrid className="max-w-4xl mx-auto">
-          {items.map((item, i) => (
-            <Link key={i} href={item.href} target="_blank" className={item.className}>
-              <BentoGridItem
-               title={item.title}
-                description={item.description}
-                header={item.header}
-                icon={item.icon}
-                className="h-full hover:shadow-xl transition-shadow border-slate-200/60"
-              />
-            </Link>
-          ))}
-        </BentoGrid>
       </div>
     </section>
   );

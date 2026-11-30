@@ -1,111 +1,82 @@
 "use client";
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 
+const links = [
+  { href: "/#servicos", label: "Serviços" },
+  { href: "/#portefolio", label: "Portefólio" },
+  { href: "/#metodo", label: "Método" },
+  { href: "/#ecossistema", label: "Ecossistema" },
+  { href: "/jobs", label: "Vagas" },
+];
+
 export const Navbar = () => {
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 50);
-  });
-
   return (
-    <motion.nav
-      className={cn(
-        "fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-center px-8 py-3 transition-all duration-300 rounded-full border border-white/20",
-        scrolled
-          ? "bg-white/70 backdrop-blur-xl border-white/40 shadow-lg"
-          : "bg-white/50 backdrop-blur-md border-white/20"
-      )}
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ 
-        y: isOpen ? 0 : (scrolled && scrollY.get() > 100 && scrollY.get() > scrollY.getPrevious()!) ? -100 : 0,
-        opacity: 1 
-      }}
-      transition={{ duration: 0.3 }}
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
+      className="fixed inset-x-0 top-4 z-50 mx-auto w-[calc(100%-1.5rem)] max-w-4xl"
     >
-      <div className="hidden md:flex items-center gap-12 text-base font-medium text-slate-600">
-        <Link href="/#ecosystem" className="hover:text-neon-blue hover:scale-105 transition-all">
-          Ecossistema
+      <nav className="flex h-14 items-center justify-between rounded-full border border-white/10 bg-noite-2/75 pl-5 pr-2 text-gelo shadow-[0_10px_40px_-10px_rgb(47_91_255/0.35)] backdrop-blur-xl">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Starting Point, início">
+          <Image src="/logo-symbol.png" alt="" width={117} height={150} className="logo-claro h-7 w-auto" priority />
+          <span className="font-semibold tracking-tight">Starting Point</span>
         </Link>
-        <Link href="/#services" className="hover:text-neon-blue hover:scale-105 transition-all">
-          Serviços
-        </Link>
-        <Link href="/#method" className="hover:text-neon-blue hover:scale-105 transition-all">
-          Método
-        </Link>
-        <Link href="/#contact" className="hover:text-neon-blue hover:scale-105 transition-all">
-          Contacto
-        </Link>
-        <Link 
-          href="/jobs" 
-          className="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 hover:scale-105 transition-all shadow-md hover:shadow-lg"
-        >
-          Estamos a recrutar!
-        </Link>
-      </div>
 
-      <div className="md:hidden">
-        <button 
-          onClick={() => setIsOpen(!isOpen)}
-          className="text-slate-600 p-2 hover:bg-slate-100 rounded-full transition-colors"
+        <div className="hidden items-center gap-6 text-sm text-bruma md:flex">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="transition-colors hover:text-white">
+              {l.label}
+            </Link>
+          ))}
+          <Link
+            href="/#contacto"
+            className="rounded-full bg-eletrico px-5 py-2.5 font-medium text-white transition-shadow hover:shadow-[0_0_24px_rgb(47_91_255/0.8)]"
+          >
+            Falar connosco
+          </Link>
+        </div>
+
+        <button
+          onClick={() => setIsOpen((v) => !v)}
+          className="rounded-full p-2.5 md:hidden"
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
         >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-      </div>
+      </nav>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="absolute top-full left-1/2 -translate-x-1/2 mt-4 p-4 w-[90vw] max-w-sm bg-white/90 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-2xl flex flex-col gap-4 text-center md:hidden overflow-hidden"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.18 }}
+            className="mt-2 flex flex-col gap-1 rounded-3xl border border-white/10 bg-noite-2/95 p-4 text-lg text-gelo backdrop-blur-xl md:hidden"
           >
-            <Link 
-              href="/#ecosystem" 
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} onClick={() => setIsOpen(false)} className="rounded-xl px-3 py-3">
+                {l.label}
+              </Link>
+            ))}
+            <Link
+              href="/#contacto"
               onClick={() => setIsOpen(false)}
-              className="py-2 text-slate-600 font-medium hover:text-blue-500 hover:bg-slate-50 rounded-lg transition-all"
+              className="mt-2 rounded-full bg-eletrico py-3 text-center font-medium text-white"
             >
-              Ecossistema
-            </Link>
-            <Link 
-              href="/#services" 
-              onClick={() => setIsOpen(false)}
-              className="py-2 text-slate-600 font-medium hover:text-blue-500 hover:bg-slate-50 rounded-lg transition-all"
-            >
-              Serviços
-            </Link>
-            <Link 
-              href="/#method" 
-              onClick={() => setIsOpen(false)}
-              className="py-2 text-slate-600 font-medium hover:text-blue-500 hover:bg-slate-50 rounded-lg transition-all"
-            >
-              Método
-            </Link>
-            <Link 
-              href="/#contact" 
-              onClick={() => setIsOpen(false)}
-              className="py-2 text-slate-600 font-medium hover:text-blue-500 hover:bg-slate-50 rounded-lg transition-all"
-            >
-              Contacto
-            </Link>
-            <Link 
-              href="/jobs" 
-              onClick={() => setIsOpen(false)}
-              className="py-2 bg-blue-600 text-white font-medium hover:bg-blue-700 rounded-lg transition-all mx-4 shadow-md"
-            >
-              Estamos a recrutar!
+              Falar connosco
             </Link>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </motion.header>
   );
 };
