@@ -50,10 +50,10 @@ export function Fluxo() {
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <BlurFade inView className="text-center">
           <h2 className="text-5xl font-semibold tracking-[-0.04em] text-white md:text-7xl">
-            Tudo <span className="texto-feixe">ligado.</span>
+            Feito à <span className="texto-feixe">sua medida.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-md text-pretty text-lg text-bruma">
-            O cliente encomenda, paga por Multicaixa Express e a factura sai sozinha.
+          <p className="mx-auto mt-5 max-w-lg text-pretty text-lg text-bruma">
+            Ligamos o site, a app, os pagamentos e a facturação do seu negócio num só sistema. Tudo começa com um orçamento.
           </p>
         </BlurFade>
 
