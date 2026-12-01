@@ -1,0 +1,47 @@
+import type React from "react";
+import {
+  BellRing,
+  Building2,
+  Calculator,
+  CreditCard,
+  DoorOpen,
+  FolderSearch,
+  Gamepad2,
+  LayoutDashboard,
+  Mail,
+  MailOpen,
+  MapPin,
+  MonitorSmartphone,
+  Radar,
+  School,
+  ShoppingCart,
+  Smartphone,
+  UserRound,
+  Users,
+  Zap,
+} from "lucide-react";
+import type { IconeCaso } from "@/lib/casos";
+
+/* Ícone de cada tipo de entrega dos casos do portefólio */
+export const icones: Record<IconeCaso, React.ElementType> = {
+  site: MonitorSmartphone,
+  painel: LayoutDashboard,
+  app: Smartphone,
+  loja: ShoppingCart,
+  pagamento: CreditCard,
+  paciente: UserRound,
+  simulador: Calculator,
+  email: Mail,
+  escola: School,
+  encarregado: Users,
+  porta: DoorOpen,
+  convite: MailOpen,
+  jogo: Gamepad2,
+  "tempo-real": Zap,
+  radar: Radar,
+  alerta: BellRing,
+  dossie: FolderSearch,
+  rastreio: MapPin,
+  edificio: Building2,
+  inquilino: UserRound,
+};

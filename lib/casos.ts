@@ -19,7 +19,9 @@ export type IconeCaso =
   | "radar"
   | "alerta"
   | "dossie"
-  | "rastreio";
+  | "rastreio"
+  | "edificio"
+  | "inquilino";
 
 export type Caso = {
   id: string;
@@ -42,7 +44,7 @@ export type Caso = {
   /** captura do site público, com 1440 px de largura */
   captura?: string;
   /** desenho animado em vez da captura, para produtos sem página pública */
-  ilustracao?: "sentinela";
+  ilustracao?: "sentinela" | "condominio";
   /** altura da captura em píxeis (2700 por omissão) */
   alturaCaptura?: number;
   alt?: string;
@@ -96,6 +98,24 @@ export const casos: Caso[] = [
     alt: "Página inicial da loja online da Chinaexpress",
     acento: "#0e9ae6",
     acentoClaro: "#7dd3fc",
+  },
+  {
+    id: "belas-business-park",
+    nome: "Belas Business Park",
+    tipo: "Parque empresarial em Luanda",
+    resumo: "Usa o nosso sistema de gestão de condomínios para emitir as quotas, conciliar os pagamentos e falar com os inquilinos.",
+    entregas: [
+      { icone: "edificio", nome: "Portal da administração" },
+      { icone: "inquilino", nome: "Portal do inquilino" },
+      { icone: "porta", nome: "Cartões de acesso" },
+    ],
+    modulos: ["Quotas emitidas automaticamente", "Conta corrente de cada inquilino", "Conciliação de comprovativos", "Recibos", "Comunicados com prova de entrega"],
+    logo: "/portfolio/bbp-logo.png",
+    logoForma: "largo",
+    logoDim: [500, 114],
+    ilustracao: "condominio",
+    acento: "#2aa3ab",
+    acentoClaro: "#7fd6da",
   },
   {
     id: "gescolar",

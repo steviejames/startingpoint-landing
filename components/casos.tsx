@@ -2,54 +2,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView, useScroll, useSpring, useTransform } from "motion/react";
-import {
-  ArrowUpRight,
-  Calculator,
-  CreditCard,
-  BellRing,
-  DoorOpen,
-  FolderSearch,
-  Gamepad2,
-  LayoutDashboard,
-  Mail,
-  MailOpen,
-  MapPin,
-  MonitorSmartphone,
-  Newspaper,
-  Radar,
-  School,
-  Share2,
-  ShoppingCart,
-  Smartphone,
-  UserRound,
-  Users,
-  Zap,
-} from "lucide-react";
+import { ArrowUpRight, Check, Newspaper, Share2 } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
-import { casos, type Caso, type IconeCaso } from "@/lib/casos";
+import { casos, type Caso } from "@/lib/casos";
+import { icones } from "./icones-caso";
 import { cn } from "@/lib/utils";
 import { FeixeBorda, Pausa } from "./pausa";
-
-const icones: Record<IconeCaso, React.ElementType> = {
-  site: MonitorSmartphone,
-  painel: LayoutDashboard,
-  app: Smartphone,
-  loja: ShoppingCart,
-  pagamento: CreditCard,
-  paciente: UserRound,
-  simulador: Calculator,
-  email: Mail,
-  escola: School,
-  encarregado: Users,
-  porta: DoorOpen,
-  convite: MailOpen,
-  jogo: Gamepad2,
-  "tempo-real": Zap,
-  radar: Radar,
-  alerta: BellRing,
-  dossie: FolderSearch,
-  rastreio: MapPin,
-};
 
 /* Sentinela não tem página pública e o painel real mostra dados de clientes.
    Em vez de uma captura, um desenho do que o painel faz, com exemplos inventados. */
@@ -60,15 +18,21 @@ const mencoes = [
   { icone: Share2, fonte: "Rede social", texto: "Comentário partilhado em grupos", risco: 23, nivel: "Baixo", cor: "#4f9d5d" },
 ];
 
-function IlustracaoSentinela() {
+/* avança de passo em passo enquanto a ilustração está à vista */
+function useCiclo(total: number, ms: number) {
   const ref = useRef<HTMLDivElement>(null);
   const visivel = useInView(ref, { amount: 0.4 });
-  const [activa, setActiva] = useState(0);
+  const [passo, setPasso] = useState(0);
   useEffect(() => {
     if (!visivel) return;
-    const id = setInterval(() => setActiva((a) => (a + 1) % mencoes.length), 1700);
+    const id = setInterval(() => setPasso((a) => (a + 1) % total), ms);
     return () => clearInterval(id);
-  }, [visivel]);
+  }, [visivel, total, ms]);
+  return { ref, passo };
+}
+
+function IlustracaoSentinela() {
+  const { ref, passo: activa } = useCiclo(mencoes.length, 1700);
 
   return (
     <div ref={ref} className="flex h-full flex-col gap-2 p-4 md:gap-2.5 md:p-5">
@@ -107,6 +71,56 @@ function IlustracaoSentinela() {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+/* Gestão de condomínios: o sistema corre dentro do cliente e não tem página
+   pública. Desenho das quotas do mês, com fracções inventadas. */
+const fraccoes = ["Bloco A · 101", "Bloco A · 204", "Bloco B · 302", "Bloco C · 110"];
+const ESTADOS = [
+  { nome: "Por pagar", cor: "#c2872c" },
+  { nome: "Comprovativo recebido", cor: "#5ee7ff" },
+  { nome: "Quota paga", cor: "#22c97a" },
+];
+
+function IlustracaoCondominio() {
+  // cada fracção avança um estado de cada vez, umas à frente das outras
+  const { ref, passo } = useCiclo(fraccoes.length + ESTADOS.length + 1, 1200);
+  const estadoDe = (i: number) => Math.max(0, Math.min(ESTADOS.length - 1, passo - i));
+  const pagas = fraccoes.filter((_, i) => estadoDe(i) === ESTADOS.length - 1).length;
+
+  return (
+    <div ref={ref} className="flex h-full flex-col gap-2 p-4 md:gap-2.5 md:p-5">
+      <div className="flex items-center justify-between text-xs text-bruma">
+        <span className="font-medium text-gelo">Quotas do mês</span>
+        <span className="rounded-full border border-white/10 px-2 py-0.5">Ilustração</span>
+      </div>
+      {fraccoes.map((f, i) => {
+        const e = ESTADOS[estadoDe(i)];
+        return (
+          <div key={f} className="flex flex-1 items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 md:px-4">
+            <span className="truncate font-mono text-xs text-gelo md:text-sm">{f}</span>
+            <span
+              className="flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.7rem] transition-colors duration-500 md:text-xs"
+              style={{ borderColor: `${e.cor}66`, color: e.cor }}
+            >
+              {e.nome === "Quota paga" && <Check className="size-3" aria-hidden />}
+              {e.nome}
+            </span>
+          </div>
+        );
+      })}
+      <div className="flex items-center gap-3 pt-1 text-xs text-bruma">
+        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+          <motion.span
+            className="block h-full rounded-full bg-sinal"
+            animate={{ width: `${(pagas / fraccoes.length) * 100}%` }}
+            transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
+          />
+        </span>
+        <span className="w-16 text-right tabular-nums">{pagas} de {fraccoes.length} pagas</span>
+      </div>
     </div>
   );
 }
@@ -243,7 +257,10 @@ function CartaoCaso({ caso, invertido }: { caso: Caso; invertido: boolean }) {
                 />
               </motion.div>
             ) : (
-              caso.ilustracao === "sentinela" && <IlustracaoSentinela />
+              <>
+                {caso.ilustracao === "sentinela" && <IlustracaoSentinela />}
+                {caso.ilustracao === "condominio" && <IlustracaoCondominio />}
+              </>
             )}
           </div>
           <FeixeBorda size={160} duration={7} colorFrom={caso.acentoClaro} colorTo={caso.acento} borderWidth={1.5} />

@@ -361,7 +361,7 @@ export const servicos: Servico[] = [
     ],
     paraQuem: ["Administradoras com vários condomínios", "Comissões de moradores", "Condomínios empresariais e parques de escritórios"],
     tecnologias: ["Next.js", "NestJS", "PostgreSQL", "Portal do condómino", "API e webhooks"],
-    casos: [],
+    casos: ["belas-business-park"],
     faq: [
       {
         p: "Para quem serve um sistema de gestão de condomínios?",

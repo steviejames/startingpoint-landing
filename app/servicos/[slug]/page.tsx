@@ -11,6 +11,7 @@ import { Pausa } from "@/components/pausa";
 import { Passos } from "@/components/passos";
 import { servicoPorSlug, servicos } from "@/lib/servicos";
 import { casoPorId } from "@/lib/casos";
+import { icones } from "@/components/icones-caso";
 import { schemaCaminho, schemaFaq, schemaServico } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 
@@ -138,23 +139,30 @@ export default async function PaginaServico({ params }: Props) {
             <ul className="mt-10 grid gap-4 md:grid-cols-2">
               {s.casos.map((id) => {
                 const caso = casoPorId(id);
-                if (!caso || !caso.logo) return null;
+                if (!caso) return null;
+                const Icone = icones[caso.entregas[0].icone];
                 return (
                   <li key={id}>
                     <Link
                       href={`/portefolio#${caso.id}`}
                       className="group flex items-center gap-5 rounded-3xl border border-white/10 bg-noite-2 p-6 transition-colors hover:border-ciano/40"
                     >
-                      <span className={`flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ${caso.logoForma === "cheio" ? "" : "p-2"}`}>
-                        <Image
-                          src={caso.logo}
-                          alt=""
-                          width={caso.logoDim?.[0] ?? 600}
-                          height={caso.logoDim?.[1] ?? 600}
-                          unoptimized={caso.logo.endsWith(".svg")}
-                          className="h-auto w-full"
-                        />
-                      </span>
+                      {caso.logo ? (
+                        <span className={`flex h-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ${caso.logoForma === "largo" ? "w-32 px-2.5" : "w-16"} ${caso.logoForma === "cheio" ? "" : "p-2"}`}>
+                          <Image
+                            src={caso.logo}
+                            alt=""
+                            width={caso.logoDim?.[0] ?? 600}
+                            height={caso.logoDim?.[1] ?? 600}
+                            unoptimized={caso.logo.endsWith(".svg")}
+                            className="h-auto w-full"
+                          />
+                        </span>
+                      ) : (
+                        <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl text-white" style={{ backgroundColor: caso.acento }}>
+                          <Icone className="size-8" aria-hidden />
+                        </span>
+                      )}
                       <span className="min-w-0 flex-1">
                         <span className="block text-xl font-medium text-white">{caso.nome}</span>
                         <span className="mt-1 block text-pretty text-bruma">{caso.resumo}</span>
